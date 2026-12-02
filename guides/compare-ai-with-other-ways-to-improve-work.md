@@ -4,6 +4,8 @@
 
 This guide draws on the private Personal AI Knowledge Base's *Opportunity Options Comparison*, *Six-Gate AI Transformation Assessment* and *Executive AI Adoption Decision Brief*. These are independently authored, desk-reviewed working instruments, **not field-validated methods**. This simpler public guide does not replace professional risk, privacy or procurement review.
 
+For competing proposals across departments, use the [investment guide and portfolio](plan-organisational-ai-investment.md) to allocate cash and staff time and prepare a decision.
+
 ## Describe the job and the change wanted
 
 Write down the task's beginning and end, who owns it, who is affected, what goes wrong today, what already works, and what would count as an improvement. Separate **observed**, **reported**, **forecast** and **unknown** information. Don't invent a baseline.

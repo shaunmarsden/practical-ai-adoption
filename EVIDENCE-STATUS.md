@@ -18,6 +18,10 @@ The [8 November maintenance review](tools/workbench/reviews/2026-11-08/README.md
 
 The [unsaved-notes protection](tools/workbench/unsaved-notes/README.md) has challenges frozen in two fresh AI contexts before the initial implementation. The [review record](tools/workbench/unsaved-notes/review-2026-11-08/README.md) retains the first restored-control failure and later partial-date findings, repairs and browser checks. These are bounded software observations using fictional notes, not proof of file retention, reliable warnings on every device, human understanding or approval. [PR #98](https://github.com/shaunmarsden/practical-ai-adoption/pull/98) was subsequently merged and deployed as `b55266b`. A live check matched 16 assets before and after browser journeys. One initial Firefox attempt timed out without an observed warning; later full and diagnostic runs passed, but its cause remains unresolved. The [three-browser release check](tools/workbench/releases/README.md), merged in [PR #100](https://github.com/shaunmarsden/practical-ai-adoption/pull/100), adds maintained diagnostics and retains that distinction. Its [record](tools/workbench/releases/verification-2026-11-08.json) separates local previews, live observations, controlled failures and draft test changes; it adds no application or assessment behaviour. The separate [8 November live release result for PR #102](tools/workbench/releases/live-2026-11-08-pr102.md) records all six jobs passing and 16 assets matching before and after, with the WebKit warning and Firefox coverage limits retained. This is automated software evidence with fictional inputs; it is separate from the owner-use planning log.
 
+## Organisational investment guidance
+
+The [portfolio and executive brief walkthrough](evidence/organisational-investment-2026-12-02/README.md) is author-operated, with an invented organisation, fixed inputs and three challenge variants. It records decisions and limits separately from the original scored guide experiments. There is no human, workplace or realised-return evidence for these resources.
+
 ## How to Read the Matrix
 
 - The scenario column links the worked example. It's a before-and-after on made-up information: an ordinary first attempt, and one written using the guide. Every company and person in them is invented.
@@ -49,7 +53,7 @@ The internal update row is the awkward one, and its figure shows it. I ran its o
 
 ## Newer guides without scored evaluations
 
-These seven guides were added after the original scored-guide set. Their examples are hypothetical illustrations, not model runs or scored before-and-after tests. They are not missing from the matrix because someone forgot to count them; **their test status is different**.
+These guides were added after the original scored-guide set. Their examples are fictional. Ordelwick also has a documented author walkthrough. Their test status differs from the scored guides above.
 
 | Guide | What it contains | Scored model test | Real use of guide | Outside scoring |
 | --- | --- | --- | --- | --- |
@@ -60,6 +64,7 @@ These seven guides were added after the original scored-guide set. Their example
 | [Map a Workflow Before Choosing AI](guides/map-a-workflow-before-choosing-ai.md) | Current-state process tracing and record, fictional example | Not conducted | Not yet | Not yet |
 | [Map AI Tool Actions and Permissions](guides/map-ai-tool-actions-and-permissions.md) | Action, authority and failure-control record, fictional example | Not conducted | Not yet | Not yet |
 | [Measure AI Capacity and Realised Value](guides/measure-ai-capacity-and-realised-value.md) | Evidence levels and value record, fictional arithmetic | Not conducted | Not yet | Not yet |
+| [Decide Where to Invest in AI](guides/plan-organisational-ai-investment.md) | Portfolio, executive brief and [Ordelwick walkthrough](examples/ordelwick-ai-investment-example.md) | Not conducted | Not yet | Not yet |
 
 No new scores should be inferred from the earlier tests. Creating an assessment worksheet does not demonstrate its validity.
 
