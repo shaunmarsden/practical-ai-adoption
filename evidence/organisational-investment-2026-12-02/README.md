@@ -19,7 +19,7 @@ Run on 2 December 2026 by the same AI assistant that drafted the material. The [
 | Staged commitment | PASS. The extra integration needs 18 more systems hours plus review and is excluded. The decision line remains unrecorded. |
 | Owned follow-up | PASS. Finance has an owner, missing evidence and a review point. Support and Operations have stop conditions and a review point. Commercial can return with a materially different proposal. |
 
-The first completed walkthrough is retained in the example. No failed outcome was observed against these five criteria, so there is no corrective rerun to report. The exercise did not test whether an unfamiliar reader can find and apply the worksheets without help. In the fictional proposal, frontline cover, actual approval, sustained quality, monetary value and adoption remain unresolved. The Finance baseline and implementation estimate are incomplete. The case uses explicit hour caps and does not exercise prioritisation where estimates span wide overlapping ranges.
+The first completed walkthrough is retained in the example. No failed decision was observed against these five criteria. During review, the Commercial row was clarified to distinguish missing evidence of permission and recovery from proof that neither exists. The disposition is unchanged. The exercise did not test whether an unfamiliar reader can find and apply the worksheets without help. In the fictional proposal, frontline cover, actual approval, sustained quality, monetary value and adoption remain unresolved. The Finance baseline and implementation estimate are incomplete. The case uses explicit hour caps and does not exercise prioritisation where estimates span wide overlapping ranges.
 
 ## Repository check history
 
