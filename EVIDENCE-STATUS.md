@@ -65,6 +65,7 @@ These guides were added after the original scored-guide set. Their examples are 
 | [Map AI Tool Actions and Permissions](guides/map-ai-tool-actions-and-permissions.md) | Action, authority and failure-control record, fictional example | Not conducted | Not yet | Not yet |
 | [Measure AI Capacity and Realised Value](guides/measure-ai-capacity-and-realised-value.md) | Evidence levels and value record, fictional arithmetic | Not conducted | Not yet | Not yet |
 | [Decide Where to Invest in AI](guides/plan-organisational-ai-investment.md) | Portfolio, executive brief and [Ordelwick walkthrough](examples/ordelwick-ai-investment-example.md) | Not conducted | Not yet | Not yet |
+| [Own and Sustain AI Adoption](guides/own-and-sustain-ai-adoption.md) | Ownership and intervention records, [Ternwick example](examples/ternwick-adoption-ownership-example.md) and [author walkthrough](evidence/adoption-ownership-2026-12-03/README.md) | Not conducted | Not yet | Not yet |
 
 No new scores should be inferred from the earlier tests. Creating an assessment worksheet does not demonstrate its validity.
 
