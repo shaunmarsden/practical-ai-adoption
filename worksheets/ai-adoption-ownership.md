@@ -6,6 +6,8 @@ Copy one record per workflow. Put a named role on every decision and record how 
 Workflow, eligible cases and quality standard:
 Business objective and sponsor with resource authority:
 Workflow owner, boundaries and person who can stop use:
+Restart decision-maker and deputy:
+Evidence required to restart, including the resolved cause, review cover and current permissions:
 Technical owner, support route, response time and deputy:
 Data, tool and action decision-makers and actual permissions:
 Manager responsible for shift cover and protected practice:

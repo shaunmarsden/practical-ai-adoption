@@ -13,5 +13,7 @@ Baseline counts, eligible cases, source and excluded cases:
 Measures of reach, appropriate use, accepted quality and whole-job effort:
 Comparable follow-up windows, including ordinary conditions:
 Stop condition, person who acts and review date:
-Result, uncertainty and decision to keep, narrow, pause or retire:
+Restart authoriser, evidence that the cause is addressed, named cover and confirmed permissions:
+Decision, scope, evidence and date for keeping, narrowing, pausing, restarting or retiring the route:
+Who tells staff and reviewers, and when:
 ```

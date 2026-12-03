@@ -14,6 +14,8 @@ Use the [team diagnostic](diagnose-why-team-ai-adoption-is-not-working.md) to di
 
 The sponsor owns the business objective and resource trade-offs. Ask them to protect manager and reviewer time, settle conflicts and decide what stops. The workflow owner sets accepted quality, owns errors and chooses the fallback. Technical owners operate the service, manage versions and access, and own incident response and rollback. Name who can approve each data, tool and action boundary. Sponsorship, a licence and a champion role do not confer that authority.
 
+Name the person who can pause use and the person who can authorise restart for each workflow. Keep the fallback in place until the restart decision is recorded. The restart owner checks evidence that the cause of the pause has been addressed, that named reviewers and deputies can cover the proposed shifts, and that the relevant data, tool and action permissions still apply. After a technical change, include the technical owner's findings and a fresh check of ordinary and difficult cases. If a permission or other condition remains unresolved, keep the affected route paused. Record the decision, evidence, date and scope, then tell the people doing and reviewing the work.
+
 ## Remove the barrier in the work
 
 Listen to employees from different shifts and access needs. Ask them to show an ordinary case, an exception and a case where they chose the manual route. Offer a way to raise problems without individual usage scoring. Managers should schedule practice and review cover in the actual rota. Use [role-based practice](build-role-based-ai-capability.md) when observation shows a capability gap. Repeat on a different case and inspect what people catch without prompting.
