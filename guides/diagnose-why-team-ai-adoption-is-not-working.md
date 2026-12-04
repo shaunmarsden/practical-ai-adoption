@@ -35,6 +35,8 @@ Use permitted evidence only. Where a worker reports a problem but there is no su
 
 One team may have several issues. Identify the one decision that can be made from the evidence now, and what would change it.
 
+Use the [ownership and intervention guide](own-and-sustain-ai-adoption.md) when different teams need different responses or share the same support capacity.
+
 ## Copyable diagnostic record
 
 ```text
