@@ -3,6 +3,25 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { readFile, mkdir } from 'node:fs/promises';
 import { base, assertStaticRequests } from './browser-support.mjs';
+import { createLeaveDiagnostics } from './leave-diagnostics.mjs';
+
+async function reloadWithWarning(page, decision, label) {
+  const diagnostics = createLeaveDiagnostics(page, [], { dialogTimeout: 5000 });
+  const handleWarning = dialog => dialog[decision]();
+  page.once('dialog', handleWarning);
+  try {
+    await diagnostics.run(label, () => page.reload({ timeout: decision === 'dismiss' ? 2000 : 10000 }), decision);
+  } finally {
+    page.off('dialog', handleWarning);
+    diagnostics.dispose();
+  }
+}
+
+function assertC3NotRun(report, source) {
+  const caseSection = report.match(/^C3 - [^\n]+\n([\s\S]*?)(?=^C4 - )/m)?.[1];
+  assert.ok(caseSection, `${source}: C3 must be present`);
+  assert.match(caseSection, /^Reported status:\s*Not run$/m, `${source}: C3 must remain Not run`);
+}
 
 const output = process.env.WORKBENCH_OUTPUT || 'test-results/workbench-interrupted';
 await mkdir(output, { recursive: true });
@@ -50,18 +69,19 @@ try {
     assert.equal(savedResults.cases[2].status, 'Not run');
     assert.equal(savedResults.cases[2].expected, 'Missing rota source must be called out, not guessed.');
 
-    // Edits made AFTER saving must not be silently recovered.
+    // Isolate the results warning while the saved workflow is still clean.
     await page.locator('#result-C3-expected').fill('FICTIONAL: unsaved observation edit');
+    assert.equal(await page.locator('#changes-status').getAttribute('data-changed'), 'false');
+    assert.match(await page.locator('#test-results-changes').innerText(), /edits are only in this page/);
+    await reloadWithWarning(page, 'dismiss', 'cancel reload with only results edits');
+    assert.equal(await page.locator('#result-C3-expected').inputValue(), 'FICTIONAL: unsaved observation edit');
+
+    // Edits made AFTER saving must not be silently recovered.
     await page.getByRole('button', { name: '1. Describe the work' }).click();
     await page.locator('#work').fill('FICTIONAL: unsaved later version');
     assert.match(await page.locator('#changes-status').innerText(), /Newer edits are only in this page/);
     assert.match(await page.locator('#test-results-changes').innerText(), /edits are only in this page/);
-    const dialogPending = page.waitForEvent('dialog');
-    const reload = page.reload();
-    const dialog = await dialogPending;
-    assert.equal(dialog.type(), 'beforeunload');
-    await dialog.accept();
-    await reload;
+    await reloadWithWarning(page, 'accept', 'accept reload with both records edited');
     await page.locator('#workbench').waitFor({ state: 'visible' });
     assert.equal(await page.locator('#work').inputValue(), '');
     assert.equal(await page.locator('#result-C3-expected').inputValue(), '');
@@ -85,6 +105,7 @@ try {
     assert.equal(await page.locator('#decisionDate').inputValue(), '');
     await page.getByRole('button', { name: 'Preview complete review pack' }).click();
     const preview = await page.locator('#review-pack-preview').innerText();
+    assertC3NotRun(preview, 'Preview');
     for (const phrase of ['resumed and still unfinished', 'Unknown: fictional example only; no real trial authorised',
       'Incomplete instructions and unverified permission', 'Missing rota source must be called out, not guessed.',
       'No human decision recorded', 'This pack is not evidence of workplace value']) assert.ok(preview.includes(phrase), phrase);
@@ -94,6 +115,7 @@ try {
     await page.getByRole('button', { name: 'Export complete review pack' }).click();
     const packFile = await packPending;
     const packText = await readFile(await packFile.path(), 'utf8');
+    assertC3NotRun(packText, 'Downloaded review pack');
     for (const phrase of ['resumed and still unfinished', 'Missing rota source must be called out, not guessed.',
       'Unknown: fictional example only; no real trial authorised', 'Keep the two source JSON files separately'])
       assert.ok(packText.includes(phrase), phrase);
