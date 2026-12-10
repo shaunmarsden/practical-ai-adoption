@@ -19,6 +19,14 @@ try {
     page.on('response', response => { if (response.status() >= 400) failures.push(response.url()); });
     await page.goto(`${base}/workbench/`);
     await page.getByRole('navigation', { name: 'Workbench steps' }).waitFor();
+    for (const name of ['Describe my task', 'Or try the fictional example']) {
+      const action = page.getByText(name, { exact: true });
+      assert.ok(await action.evaluate(el => {
+        const { top, bottom, height } = el.getBoundingClientRect();
+        return height > 0 && top >= 0 && bottom <= window.innerHeight;
+      }), `${name} fits in the opening viewport at ${viewport.width}px`);
+    }
+    await page.screenshot({ path: `${output}/${viewport.width}-landing.png` });
     assert.equal(await page.locator('[id]').evaluateAll(els => new Set(els.map(el => el.id)).size === els.length), true, 'unique DOM IDs');
     await page.keyboard.press('Tab');
     assert.equal(await page.locator('.skip').evaluate(el => el === document.activeElement), true);
@@ -166,6 +174,8 @@ try {
     assert.equal(await page.locator('#test-sheet-preview').isVisible(), false, 'clear hides outdated test sheet');
     // First-run example is invented, editable and counted as unsaved.
     await page.locator('#work').fill('Existing note to preserve');
+    await page.getByRole('link', { name: 'Or try the fictional example' }).click();
+    assert.equal(new URL(page.url()).hash, '#example-heading', 'example shortcut jumps to the example');
     page.once('dialog', dialog => dialog.dismiss());
     await page.getByRole('button', { name: 'Load fictional example' }).click();
     assert.equal(await page.locator('#work').inputValue(), 'Existing note to preserve', 'cancel preserves notes');
