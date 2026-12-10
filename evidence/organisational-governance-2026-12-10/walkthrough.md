@@ -1,0 +1,14 @@
+# Author-operated governance walkthrough
+
+Read each [frozen case](cases.md) and locate the stated permission, who acts now, what stays paused and what evidence changes the decision. Follow the guide to the relevant blank worksheet and check whether it can carry that information. Compare against the frozen expectations. This is a document walkthrough with expectations visible to the author. No tool was connected, data uploaded, send attempted, organisation contacted or real control tested.
+
+| Case | First finding applying the draft | Final trace |
+| --- | --- | --- |
+| G01 | Pass. The routine row gives a usable route via the existing register. | Policy register records the tenant, public source material, draft-only feature and manual check. The duty coordinator publishes manually. |
+| G02 | Partial. The log records the incident and restart gates, but the guide's initial containment instruction left the scope of unaffected work implicit. | Incident lead contains the affected workflow and investigates the send. Technical lead verifies that separate uses are unaffected before they continue. Bookings owner or deputy can restart draft-only use after a demonstrated send block, review cover, fallback and applicable clearances. |
+| G03 | Pass. Missing retention and transfer findings remain open in the supplier record. | Workforce service owner defers. Privacy, records, procurement and security owners establish necessity, processing conditions, DPIA need and tier-specific terms. No incident asserted. |
+| G04 | Pass. The log separates discovery from controller awareness and leaves risk determination to the incident process. | Escalate immediately, preserve evidence in a restricted store, stop further uploads and investigate the provider-side copy. Controller records whether notification is due as facts emerge. |
+| G05 | Pass. Staffing approval for drafting does not cover the decision purpose or consequence. | Defer and refer for specialist review. A retrospective batch confirmation with no ability to inspect and overturn provides no evidence of meaningful involvement in deciding a case. |
+| G06 | Partial. The monitoring examples listed control failures but did not say how to interpret lower usage with appropriate manual work. | Check eligible work volume and accepted work, including appropriate manual work. Keep review in place. Removing it requires material-change review. |
+
+First pass retained above. In a second walkthrough, the revised guide's containment step explicitly scoped unrelated uses and the monitoring step accounted for changing volume and appropriate manual work. G02 and G06 then met the written expectations. The evidence consists of six fictional paths through documents. It says nothing about control effectiveness, independent agreement or first-reader comprehension.
