@@ -61,6 +61,7 @@ Some guides in this section adapt independently written working material from th
 | How to prioritise competing investments across departments | [Decide where to invest in AI](guides/plan-organisational-ai-investment.md) |
 | Whether AI is better than a simpler process or existing tool | [Compare AI with other ways to improve work](guides/compare-ai-with-other-ways-to-improve-work.md) |
 | Who owns AI adoption and what to do when use drops | [Own and sustain AI adoption](guides/own-and-sustain-ai-adoption.md) |
+| Which AI uses to allow and how to handle incidents and changes | [Govern AI use at work](guides/govern-organisational-ai-use.md) |
 | How to help employees, managers and builders practise safely | [Build role-based AI capability](guides/build-role-based-ai-capability.md) |
 | Whether low use reflects tool fit, working conditions, skill or approval | [Diagnose why team AI adoption is not working](guides/diagnose-why-team-ai-adoption-is-not-working.md) |
 
