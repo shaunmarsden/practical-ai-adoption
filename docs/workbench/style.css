@@ -52,6 +52,9 @@ input[type="file"]::file-selector-button { max-width: 100%; white-space: normal;
 .start-guide h2 { margin-top: 0; }
 #start-workflow { background: var(--blue); color: white; font-weight: 650; }
 .start-example-link { align-self: center; padding: .6rem 0; }
+.reopen-links { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.reopen-links a { display: flex; align-items: center; min-height: 44px; }
+#reopen-draft, #reopen-test-results { scroll-margin-block-start: min(50vh, 16rem); }
 .start-path { color: var(--muted); margin-bottom: 0; }
 @media (max-width: 600px) {
   header { gap: .375rem; padding-block: .75rem; }
