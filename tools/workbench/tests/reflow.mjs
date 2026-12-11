@@ -1,6 +1,6 @@
 import { chromium, firefox, webkit } from 'playwright';
 import assert from 'node:assert/strict';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { appURL } from './browser-support.mjs';
 const engine = process.env.TEST_BROWSER || 'chromium';
 const type = { chromium, chrome: chromium, firefox, webkit }[engine];
@@ -9,6 +9,73 @@ const out = process.env.WORKBENCH_OUTPUT || `test-results/workbench-reflow/${eng
 await mkdir(out, { recursive: true });
 const browser = await type.launch({ headless: true, ...(engine === 'chrome' ? { channel: 'chrome' } : {}) });
 const results = [];
+
+async function saveFile(page, button) {
+  const pending = page.waitForEvent('download');
+  await page.getByRole('button', { name: button, exact: true }).click();
+  const download = await pending;
+  return { name: download.suggestedFilename(), mimeType: 'application/json', buffer: await readFile(await download.path()) };
+}
+
+async function checkReopenLinks(page, links) {
+  const work = page.locator('#work');
+  const observation = page.locator('#result-C3-expected');
+  const readNotes = async () => [await work.inputValue(), await observation.inputValue()];
+  const saved = ['FICTIONAL: Birch Quay allotment rota', 'FICTIONAL: count rota gaps before a trial'];
+  const newer = ['FICTIONAL: newer allotment notes', 'FICTIONAL: newer test expectations'];
+  await work.fill(saved[0]);
+  await observation.fill(saved[1]);
+  const files = [await saveFile(page, 'Save draft'), await saveFile(page, 'Save results JSON')];
+  await work.fill(newer[0]);
+  await observation.fill(newer[1]);
+
+  let choice = 'dismiss';
+  const dialogs = [];
+  page.on('dialog', async dialog => {
+    dialogs.push(dialog.type());
+    await dialog[dialog.type() === 'confirm' ? choice : 'dismiss']();
+  });
+  const destinations = [
+    { id: 'reopen-draft', status: '#draft-status', rejected: /Could not reopen draft/, opened: /Draft reopened locally/ },
+    { id: 'reopen-test-results', status: '#test-results-status', rejected: /Could not reopen results/, opened: /Local test observations reopened/ },
+  ];
+  const expected = [...newer];
+  for (const [index, { id, status, rejected, opened }] of destinations.entries()) {
+    choice = 'dismiss';
+    const picker = page.locator(`#${id}`);
+    const message = page.locator(status);
+    await links[index].focus();
+    await page.keyboard.press('Enter');
+    await page.waitForURL(`**/#${id}`);
+    assert.equal(await page.evaluate(() => document.activeElement.id), id, 'Enter focuses the corresponding picker');
+    const label = await page.locator(`label[for="${id}"]`).boundingBox();
+    const input = await picker.boundingBox();
+    assert.ok(label && label.y >= 0 && input && input.y + input.height <= 640, 'jump shows the picker and its label');
+    assert.deepEqual(await readNotes(), expected, 'following a reopen link preserves both sets of notes');
+    assert.equal(dialogs.length, index * 2, 'a jump opens neither a native warning nor a replacement prompt');
+
+    const pending = page.waitForEvent('filechooser');
+    await page.keyboard.press('Space');
+    const chooser = await pending;
+    assert.equal(await chooser.element().getAttribute('id'), id);
+    await chooser.setFiles(files[1 - index]);
+    await message.filter({ hasText: rejected }).waitFor();
+    assert.deepEqual(await readNotes(), expected, 'rejecting the other JSON preserves both sets of notes');
+    assert.equal(dialogs.length, index * 2, 'wrong-file rejection needs no confirmation');
+
+    await picker.setInputFiles(files[index]);
+    await message.filter({ hasText: /Reopening cancelled/ }).waitFor();
+    assert.deepEqual(await readNotes(), expected, 'cancelling replacement preserves both sets of notes');
+
+    choice = 'accept';
+    await picker.setInputFiles(files[index]);
+    await message.filter({ hasText: opened }).waitFor();
+    expected[index] = saved[index];
+    assert.deepEqual(await readNotes(), expected, 'reopening replaces only its own set of notes');
+  }
+  assert.deepEqual(dialogs, ['confirm', 'confirm', 'confirm', 'confirm']);
+}
+
 try {
   const page = await browser.newPage({ viewport: { width: 320, height: 640 } });
   await page.goto(appURL('workbench/'));
@@ -37,6 +104,15 @@ try {
       `${engine}: both start actions and the full warning must fit at 320 x 640`);
   }
   assert.ok(spaceBelowWarning >= 24, `${engine}: expected at least 24 CSS pixels below the warning, measured ${spaceBelowWarning}`);
+  const reopenLinks = ['Reopen Workbench draft', 'Reopen test results'].map(name => start.getByRole('link', { name, exact: true }));
+  for (const link of reopenLinks) {
+    const box = await link.boundingBox();
+    assert.ok(box && box.y >= warning.y + warning.height && box.y + box.height <= 2 * viewport.height,
+      'reopen links follow the warning and fit within the first two screens');
+    assert.ok(box.height >= 44, 'reopen links have comfortably sized touch targets');
+  }
+  await checkReopenLinks(page, reopenLinks);
+  console.log(`${engine}: reopen links focused the existing pickers; wrong-file rejection, cancellation and separate restoration passed.`);
   await page.close();
 
   for (const width of [320, 390]) for (const textSize of [100, 200]) {
