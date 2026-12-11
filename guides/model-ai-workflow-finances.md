@@ -13,7 +13,7 @@ Start with one workflow, one comparable unit of accepted work and one budget own
 
 ## Copy, enter and check
 
-Copy the [blank input](../tools/financial-measurement/template.json), complete it with locally permitted figures and read the [model instructions](../tools/financial-measurement/README.md). The model runs locally using Python. You can also reproduce it by hand with the [worked ledgers](../case-studies/fictional-ai-workflow-finances.md). Keep one currency and price basis throughout.
+Copy the [blank input](../tools/financial-measurement/template.json), complete it with locally permitted figures and read the [model instructions](../tools/financial-measurement/README.md). The model runs locally using Python. You can also reproduce it by hand with the [Alderfen worked example and other ledgers](../case-studies/fictional-ai-workflow-finances.md). Keep one currency and price basis throughout.
 
 Keep this evidence log beside each scenario. Use references to controlled records and keep sensitive material outside the model.
 
