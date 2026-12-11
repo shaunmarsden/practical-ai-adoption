@@ -10,9 +10,17 @@ Incomplete native date input can have an empty serialised value. When the browse
 
 ## Limits
 
-The browser chooses the warning text and normally needs prior user interaction. Mobile app shutdown, process termination and crashes may give no warning. A clean checkpoint means no newer edits, not guaranteed retention, evidence verification or permission. There is no autosave, localStorage, sessionStorage, telemetry, backend, note transfer or new external action. Device downloads and browser recovery remain outside the application's control. In Playwright WebKit 26.5, cancelling Back then exporting dirty text caused one extra native warning; dismissing it retained notes and produced the complete download. No warning bypass was added.
+The browser chooses the warning text and normally needs prior user interaction. Mobile app shutdown, process termination and crashes may give no warning. A clean checkpoint means no newer edits, not guaranteed retention, evidence verification or permission. There is no autosave, localStorage, sessionStorage, telemetry, backend, note transfer or new external action. Device downloads and browser recovery remain outside the application's control.
 
 Primary references: [MDN beforeunload](https://developer.mozilla.org/en-US/docs/Web/API/Window/beforeunload_event) and [Playwright dialog behaviour](https://playwright.dev/docs/dialogs).
+
+## WebKit export warning after cancelling Back
+
+On 11 December 2026, an assistant reran this scenario with fictional notes on the live Workbench at `6c2b888`. Open the Workbench from the site homepage, enter a fictional task, use the browser's Back button and choose to stay. Then export the text record while the edit is still unsaved.
+
+Playwright WebKit 26.5 showed one extra native leave warning as the download started, in both headed and headless runs. Both responses to that extra warning kept the same page and notes and produced a download containing the fictional edit. A minimal page with a leave warning and a download link also reproduced it, including after a short delay. Ordinary export and export after cancelling Reload or a same-tab link gave no extra warning in the WebKit checks. Chrome 158 did not reproduce the extra warning after Back.
+
+The results point to WebKit's handling of cancelled history navigation. The exact browser cause is unconfirmed, and the Safari app and physical devices were outside this check. We keep the warning because export still works and suppressing it could weaken protection when someone really leaves with unsaved notes. The [November review](review-2026-11-08/README.md) records the earlier finding.
 
 ## Reproduce
 

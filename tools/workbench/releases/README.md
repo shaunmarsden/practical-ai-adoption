@@ -24,7 +24,7 @@ The command requires installed **Google Chrome**, Playwright Firefox and Playwri
 
 Missing browsers, child errors, incomplete reports, unexpected dialogs, missed expected dialogs, wrong revisions and asset drift fail the overall command. Other engines still run after a child failure to collect evidence. There are **no automatic retries**; later successful jobs cannot turn the failed release into a pass. The output directory must be new. Use a new `RELEASE_OUTPUT` for every repeat, retaining the failed run.
 
-WebKit's observed extra warning on dirty text export after cancelled Back remains a bounded caveat. Zero or one extra warning is accepted and the actual count is retained; more than one, incomplete downloads or changed notes fail. Fixing the browser quirk should not itself fail the check.
+The [WebKit export warning after cancelling Back](../unsaved-notes/README.md#webkit-export-warning-after-cancelling-back) remains a bounded caveat. Zero or one extra warning is accepted and the actual count is retained; more than one, incomplete downloads or changed notes fail. Fixing the browser quirk should not itself fail the check.
 
 ## Missed-warning diagnostics
 
