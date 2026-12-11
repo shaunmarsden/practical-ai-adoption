@@ -2,6 +2,8 @@
 
 Use this guide when a team needs to decide which AI uses it will allow, under what conditions, and what happens when those conditions fail. Start with the work, the data and the effects of getting it wrong. Use the [team ownership worksheet](../worksheets/ai-adoption-ownership.md) for standing roles and deputies, and the [controlled pilot guide](run-a-controlled-team-ai-pilot.md) for designing and measuring a trial.
 
+For a worked pause and restart decision, read the [Willowmere example](../case-studies/fictional-ai-governance-decisions.md#willowmere-community-venues-a-draft-becomes-a-send).
+
 ## Write a policy staff can act on
 
 Give staff one place to check what they may do, how to ask about a new use and whom to contact if something goes wrong. Publish a manual alternative and a way to raise uncertainty without waiting for the next management meeting. Set simple boundaries by activity. These are example routes to adapt to local rules.
@@ -47,4 +49,4 @@ For a personal data breach, the controller must document it. Where notification 
 
 The [UK government AI Playbook](https://www.gov.uk/government/publications/ai-playbook-for-the-uk-government/artificial-intelligence-playbook-for-the-uk-government-html) addresses government use. The [DSIT AI cyber security code](https://www.gov.uk/government/publications/ai-cyber-security-code-of-practice/code-of-practice-for-the-cyber-security-of-ai) is voluntary. Their practices inform these suggested records. Use the [evidence register](../evidence/organisational-governance-2026-12-10/README.md) for claim-by-claim sources and limits. These resources are planning aids and make no determination of legal compliance or certification.
 
-Start with the [copyable policy](../worksheets/ai-use-policy.md) or follow [the worked examples](../case-studies/fictional-ai-governance-decisions.md).
+Start with the [copyable policy](../worksheets/ai-use-policy.md).
