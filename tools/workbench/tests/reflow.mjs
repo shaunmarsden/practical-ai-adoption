@@ -3,13 +3,42 @@ import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { appURL } from './browser-support.mjs';
 const engine = process.env.TEST_BROWSER || 'chromium';
-const type = { chromium, firefox, webkit }[engine];
-if (!type) throw new Error('TEST_BROWSER must be chromium, firefox or webkit.');
+const type = { chromium, chrome: chromium, firefox, webkit }[engine];
+if (!type) throw new Error('TEST_BROWSER must be chromium, chrome, firefox or webkit.');
 const out = process.env.WORKBENCH_OUTPUT || `test-results/workbench-reflow/${engine}`;
 await mkdir(out, { recursive: true });
-const browser = await type.launch({ headless: true });
+const browser = await type.launch({ headless: true, ...(engine === 'chrome' ? { channel: 'chrome' } : {}) });
 const results = [];
 try {
+  const page = await browser.newPage({ viewport: { width: 320, height: 640 } });
+  await page.goto(appURL('workbench/'));
+  const start = page.locator('.start-guide');
+  const actions = [
+    start.getByRole('button', { name: 'Describe my task', exact: true }),
+    start.getByRole('link', { name: 'Or try the fictional example', exact: true }),
+    start.getByText('Use fictional or non-sensitive notes. Nothing saves automatically. Save a local draft before leaving.', { exact: true }),
+  ];
+  await start.waitFor({ state: 'visible' });
+  const bounds = await Promise.all(actions.map(action => action.boundingBox()));
+  const viewport = await page.evaluate(() => ({
+    width: innerWidth,
+    height: innerHeight,
+    scrollWidth: document.documentElement.scrollWidth,
+    scrollY,
+  }));
+  const warning = bounds[2];
+  const spaceBelowWarning = warning && viewport.height - warning.y - warning.height;
+  await writeFile(`${out}/short-start.json`, JSON.stringify({ engine, version: browser.version(), viewport, bounds, spaceBelowWarning }, null, 2));
+  await page.screenshot({ path: `${out}/320-short-start.png` });
+  assert.equal(viewport.scrollY, 0, 'start must be checked before scrolling');
+  assert.equal(viewport.scrollWidth, viewport.width, 'short start must reflow without horizontal scrolling');
+  for (const box of bounds) {
+    assert.ok(box && box.x >= 0 && box.y >= 0 && box.x + box.width <= viewport.width && box.y + box.height <= viewport.height,
+      `${engine}: both start actions and the full warning must fit at 320 x 640`);
+  }
+  assert.ok(spaceBelowWarning >= 24, `${engine}: expected at least 24 CSS pixels below the warning, measured ${spaceBelowWarning}`);
+  await page.close();
+
   for (const width of [320, 390]) for (const textSize of [100, 200]) {
     const context = await browser.newContext({ viewport: { width, height: 900 } });
     const page = await context.newPage();
@@ -40,5 +69,5 @@ try {
     }
     await context.close();
   }
-  console.log(`${engine}: narrow-layout/text-enlargement regression passed (${results.length} combinations, all six steps).`);
+  console.log(`${engine}: short start fits with ${spaceBelowWarning.toFixed(1)}px below the warning. Reflow passed (${results.length} combinations, all six steps).`);
 } finally { await browser.close(); }
