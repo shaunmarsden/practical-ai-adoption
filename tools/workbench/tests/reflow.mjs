@@ -36,7 +36,7 @@ try {
     assert.ok(box && box.x >= 0 && box.y >= 0 && box.x + box.width <= viewport.width && box.y + box.height <= viewport.height,
       `${engine}: both start actions and the full warning must fit at 320 x 640`);
   }
-  assert.ok(spaceBelowWarning >= 24, `${engine}: leave at least 24 CSS pixels below the warning`);
+  assert.ok(spaceBelowWarning >= 24, `${engine}: expected at least 24 CSS pixels below the warning, measured ${spaceBelowWarning}`);
   await page.close();
 
   for (const width of [320, 390]) for (const textSize of [100, 200]) {
