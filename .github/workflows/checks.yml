@@ -25,6 +25,9 @@ jobs:
       - name: Run repository checks
         run: python3 .github/scripts/repo_checks.py
 
+      - name: Check financial model ledgers
+        run: python3 -m unittest discover -s tools/financial-measurement -v
+
       - name: Set up Node for assessment tests
         uses: actions/setup-node@v4
         with:

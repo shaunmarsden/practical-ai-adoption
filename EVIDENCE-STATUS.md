@@ -22,6 +22,10 @@ The [unsaved-notes protection](tools/workbench/unsaved-notes/README.md) has chal
 
 The [portfolio and executive brief walkthrough](evidence/organisational-investment-2026-12-02/README.md) is author-operated, with an invented organisation, fixed inputs and three challenge variants. It records decisions and limits separately from the original scored guide experiments. There is no human, workplace or realised-return evidence for these resources.
 
+## AI workflow financial measurement
+
+The [financial model evidence register](evidence/financial-measurement-2026-12-11/README.md) records fictional cash and workload ledgers, calculation checks and the retained first failure. There is no observed financial return or independent human review.
+
 ## How to Read the Matrix
 
 - The scenario column links the worked example. It's a before-and-after on made-up information: an ordinary first attempt, and one written using the guide. Every company and person in them is invented.
@@ -63,6 +67,7 @@ These guides were added after the original scored-guide set. Their examples are 
 | [Compare AI with Other Ways to Improve Work](guides/compare-ai-with-other-ways-to-improve-work.md) | Options comparison and decision record, fictional example | Not conducted | Not yet | Not yet |
 | [Map a Workflow Before Choosing AI](guides/map-a-workflow-before-choosing-ai.md) | Current-state process tracing and record, fictional example | Not conducted | Not yet | Not yet |
 | [Map AI Tool Actions and Permissions](guides/map-ai-tool-actions-and-permissions.md) | Action, authority and failure-control record, fictional example | Not conducted | Not yet | Not yet |
+| [Model AI Workflow Finances](guides/model-ai-workflow-finances.md) | Local model, separate arithmetic checks and [three fictional cases](case-studies/fictional-ai-workflow-finances.md) | Not conducted | Not yet | Not yet |
 | [Measure AI Capacity and Realised Value](guides/measure-ai-capacity-and-realised-value.md) | Evidence levels and value record, fictional arithmetic | Not conducted | Not yet | Not yet |
 | [Decide Where to Invest in AI](guides/plan-organisational-ai-investment.md) | Portfolio, executive brief and [Ordelwick walkthrough](examples/ordelwick-ai-investment-example.md) | Not conducted | Not yet | Not yet |
 | [Govern AI Use at Work](guides/govern-organisational-ai-use.md) | Policy, decision and incident records, [fictional examples](case-studies/fictional-ai-governance-decisions.md) and [evidence register](evidence/organisational-governance-2026-12-10/README.md) | Not conducted | Not yet | Not yet |

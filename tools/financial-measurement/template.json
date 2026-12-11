@@ -1,0 +1,35 @@
+[
+  {
+    "name": "Replace with workflow and scenario",
+    "manual": {
+      "production_minutes": 0,
+      "review_minutes": 0,
+      "rework_minutes": 0,
+      "acceptance": 1
+    },
+    "assisted": {
+      "production_minutes": 0,
+      "review_minutes": 0,
+      "rework_minutes": 0,
+      "acceptance": 1
+    },
+    "setup_cash": 0,
+    "setup_internal_cost": 0,
+    "months": [
+      {
+        "accepted_output": 0,
+        "assisted_share": 0,
+        "extra_operating_hours": 0,
+        "usable_share": 0,
+        "redeployed_hours": 0,
+        "avoidable_spend_hours": 0,
+        "avoidable_cost_per_hour": 0,
+        "incremental_contribution": 0,
+        "verified_benefit": 0,
+        "verification_reference": "",
+        "recurring_cash": 0,
+        "recurring_internal_cost": 0
+      }
+    ]
+  }
+]

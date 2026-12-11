@@ -75,6 +75,7 @@ These are adaptations of independently written working material from the private
 | --- | --- |
 | What is actually slowing the work down? | [Map a workflow before choosing AI](guides/map-a-workflow-before-choosing-ai.md) |
 | Does time saved produce usable capacity or a real business outcome? | [Measure AI capacity and realised value](guides/measure-ai-capacity-and-realised-value.md) |
+| When would an AI workflow pay back its costs? | [Model AI workflow finances](guides/model-ai-workflow-finances.md) |
 | What can a connected AI tool read, suggest, change or send? | [Map AI tool actions and permissions](guides/map-ai-tool-actions-and-permissions.md) |
 
 ## Official adoption research

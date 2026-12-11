@@ -1,0 +1,18 @@
+test_bad_inputs (test_model.FinancialLedgerTest) ... ok
+test_downside_and_switching_value (test_model.FinancialLedgerTest) ... ok
+test_ledger_against_model (test_model.FinancialLedgerTest) ... ok
+test_no_upfront_cash_does_not_imply_break_even (test_model.FinancialLedgerTest) ... FAIL
+test_verification_is_separate_from_forecast (test_model.FinancialLedgerTest) ... ok
+
+======================================================================
+FAIL: test_no_upfront_cash_does_not_imply_break_even (test_model.FinancialLedgerTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/shaun/Documents/Codex/2026-10-26/files-pasted-by-the-user-codex/work/practical-ai-adoption/tools/financial-measurement/test_model.py", line 72, in test_no_upfront_cash_does_not_imply_break_even
+    self.assertIsNone(calculate(case)["first_forecast_cash_break_even_month"])
+AssertionError: 0 is not None
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.003s
+
+FAILED (failures=1)

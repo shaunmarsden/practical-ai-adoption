@@ -1,0 +1,185 @@
+[
+  {
+    "name": "Alderfen - remove paid booking cover",
+    "manual": {
+      "production_minutes": 22,
+      "review_minutes": 6,
+      "rework_minutes": 2,
+      "acceptance": 1
+    },
+    "assisted": {
+      "production_minutes": 5,
+      "review_minutes": 5,
+      "rework_minutes": 2,
+      "acceptance": 0.8
+    },
+    "setup_cash": 300,
+    "setup_internal_cost": 120,
+    "months": [
+      {
+        "accepted_output": 200,
+        "assisted_share": 0.5,
+        "extra_operating_hours": 0,
+        "usable_share": 0.8,
+        "redeployed_hours": 8,
+        "avoidable_spend_hours": 12,
+        "avoidable_cost_per_hour": 25,
+        "incremental_contribution": 0,
+        "verified_benefit": 0,
+        "verification_reference": "",
+        "recurring_cash": 150,
+        "recurring_internal_cost": 30
+      },
+      {
+        "accepted_output": 200,
+        "assisted_share": 0.5,
+        "extra_operating_hours": 0,
+        "usable_share": 0.8,
+        "redeployed_hours": 8,
+        "avoidable_spend_hours": 12,
+        "avoidable_cost_per_hour": 25,
+        "incremental_contribution": 0,
+        "verified_benefit": 0,
+        "verification_reference": "",
+        "recurring_cash": 150,
+        "recurring_internal_cost": 30
+      },
+      {
+        "accepted_output": 200,
+        "assisted_share": 0.5,
+        "extra_operating_hours": 0,
+        "usable_share": 0.8,
+        "redeployed_hours": 8,
+        "avoidable_spend_hours": 12,
+        "avoidable_cost_per_hour": 25,
+        "incremental_contribution": 0,
+        "verified_benefit": 0,
+        "verification_reference": "",
+        "recurring_cash": 150,
+        "recurring_internal_cost": 30
+      }
+    ]
+  },
+  {
+    "name": "Brackenstow - useful service capacity with no financial return",
+    "manual": {
+      "production_minutes": 22,
+      "review_minutes": 6,
+      "rework_minutes": 2,
+      "acceptance": 1
+    },
+    "assisted": {
+      "production_minutes": 5,
+      "review_minutes": 5,
+      "rework_minutes": 2,
+      "acceptance": 0.8
+    },
+    "setup_cash": 300,
+    "setup_internal_cost": 120,
+    "months": [
+      {
+        "accepted_output": 200,
+        "assisted_share": 0.5,
+        "extra_operating_hours": 0,
+        "usable_share": 0.8,
+        "redeployed_hours": 20,
+        "avoidable_spend_hours": 0,
+        "avoidable_cost_per_hour": 25,
+        "incremental_contribution": 0,
+        "verified_benefit": 0,
+        "verification_reference": "",
+        "recurring_cash": 150,
+        "recurring_internal_cost": 30
+      },
+      {
+        "accepted_output": 200,
+        "assisted_share": 0.5,
+        "extra_operating_hours": 0,
+        "usable_share": 0.8,
+        "redeployed_hours": 20,
+        "avoidable_spend_hours": 0,
+        "avoidable_cost_per_hour": 25,
+        "incremental_contribution": 0,
+        "verified_benefit": 0,
+        "verification_reference": "",
+        "recurring_cash": 150,
+        "recurring_internal_cost": 30
+      },
+      {
+        "accepted_output": 200,
+        "assisted_share": 0.5,
+        "extra_operating_hours": 0,
+        "usable_share": 0.8,
+        "redeployed_hours": 20,
+        "avoidable_spend_hours": 0,
+        "avoidable_cost_per_hour": 25,
+        "incremental_contribution": 0,
+        "verified_benefit": 0,
+        "verification_reference": "",
+        "recurring_cash": 150,
+        "recurring_internal_cost": 30
+      }
+    ]
+  },
+  {
+    "name": "Cinderwick - review burden and extra spend",
+    "manual": {
+      "production_minutes": 22,
+      "review_minutes": 6,
+      "rework_minutes": 2,
+      "acceptance": 1
+    },
+    "assisted": {
+      "production_minutes": 5,
+      "review_minutes": 21,
+      "rework_minutes": 2,
+      "acceptance": 0.8
+    },
+    "setup_cash": 300,
+    "setup_internal_cost": 120,
+    "months": [
+      {
+        "accepted_output": 200,
+        "assisted_share": 0.5,
+        "extra_operating_hours": 0,
+        "usable_share": 0.8,
+        "redeployed_hours": 0,
+        "avoidable_spend_hours": 0,
+        "avoidable_cost_per_hour": 25,
+        "incremental_contribution": 0,
+        "verified_benefit": 0,
+        "verification_reference": "",
+        "recurring_cash": 240,
+        "recurring_internal_cost": 30
+      },
+      {
+        "accepted_output": 200,
+        "assisted_share": 0.5,
+        "extra_operating_hours": 0,
+        "usable_share": 0.8,
+        "redeployed_hours": 0,
+        "avoidable_spend_hours": 0,
+        "avoidable_cost_per_hour": 25,
+        "incremental_contribution": 0,
+        "verified_benefit": 0,
+        "verification_reference": "",
+        "recurring_cash": 240,
+        "recurring_internal_cost": 30
+      },
+      {
+        "accepted_output": 200,
+        "assisted_share": 0.5,
+        "extra_operating_hours": 0,
+        "usable_share": 0.8,
+        "redeployed_hours": 0,
+        "avoidable_spend_hours": 0,
+        "avoidable_cost_per_hour": 25,
+        "incremental_contribution": 0,
+        "verified_benefit": 0,
+        "verification_reference": "",
+        "recurring_cash": 240,
+        "recurring_internal_cost": 30
+      }
+    ]
+  }
+]
