@@ -108,7 +108,9 @@ function show(index, focus = true) {
     else button.removeAttribute('aria-current');
   });
   byId('back-step').disabled = active === 0;
-  byId('next-step').disabled = active === steps.length - 1;
+  const atDecisionStep = active === steps.length - 1;
+  byId('next-step').disabled = atDecisionStep;
+  byId('decision-exports').hidden = !atDecisionStep;
   if (focus) panels[active].querySelector('h2').focus();
   updateChanges();
 }

@@ -144,6 +144,94 @@ async function checkDraftControlLinks(page) {
   assert.deepEqual(dialogs, [], 'no leave or replacement prompt appeared');
 }
 
+async function checkDecisionExportLinks() {
+  const cases = [
+    {
+      name: 'no-trial', work: 'FICTIONAL: Birchmere Archive checks the room noticeboard.',
+      decision: 'Use a non-AI route', rationale: 'A written checklist covers the work. No trial took place.',
+      next: 'Keep the written checklist and share the reasons with the team.',
+      target: 'export', label: 'Export text record', filename: 'ai-adoption-decision-record.txt',
+    },
+    {
+      name: 'pilot', work: 'FICTIONAL: Alderwash Tool Library checks shelf labels.',
+      decision: 'Gather evidence, repeat or narrow', rationale: 'One reported check went well. Another missed an unresolved label fault.',
+      next: 'Ask a reviewer to inspect the notes and observations. No expansion decision.',
+      target: 'export-review-pack', label: 'Export complete review pack', filename: 'ai-adoption-complete-review-pack.txt',
+    },
+  ];
+  const success = 'FICTIONAL: The check caught a duplicated shelf label.';
+  const problem = 'FICTIONAL: The check missed one incorrect shelf label.';
+  for (const scenario of cases) {
+    const page = await browser.newPage({ viewport: { width: 320, height: 640 } });
+    try {
+      await page.goto(appURL('workbench/'));
+      await page.getByRole('button', { name: 'Describe my task', exact: true }).click();
+      const options = page.locator('#decision-exports');
+      const summary = options.getByText('See export options', { exact: true });
+      assert.equal(await summary.isVisible(), false, 'export options belong to the decision step');
+      await page.locator('#work').fill(scenario.work);
+      if (scenario.name === 'pilot') {
+        await page.locator('#result-C2-status').selectOption('Observed - acceptable (reported)');
+        await page.locator('#result-C2-actual').fill(success);
+        await page.locator('#result-C3-status').selectOption('Observed - problem (reported)');
+        await page.locator('#result-C3-actual').fill(problem);
+      }
+      await page.getByRole('button', { name: '6. Record a human decision' }).click();
+      await page.locator('#decision').selectOption(scenario.decision);
+      await page.locator('#rationale').fill(scenario.rationale);
+      const next = page.locator('#next');
+      await next.fill(scenario.next);
+      await next.evaluate(el => el.scrollIntoView({ block: 'center' }));
+      const bounds = await summary.boundingBox();
+      assert.ok(bounds && bounds.x >= 0 && bounds.x + bounds.width <= 320 && bounds.y >= 0 &&
+        bounds.y + bounds.height <= 640 && bounds.height >= 44, 'export options fit beside the final editing position');
+      await page.screenshot({ path: `${out}/320-export-${scenario.name}.png` });
+
+      const downloads = [];
+      page.on('download', file => downloads.push(file.suggestedFilename()));
+      const link = options.getByRole('link', { name: scenario.label, exact: true });
+      const button = page.getByRole('button', { name: scenario.label, exact: true });
+      assert.equal(await link.isVisible(), false);
+      await summary.focus();
+      await page.keyboard.press('Enter');
+      await link.waitFor({ state: 'visible' });
+      await link.focus();
+      await page.keyboard.press('Enter');
+      await page.waitForURL(`**/#${scenario.target}`);
+      assert.equal(await button.evaluate(el => document.activeElement === el), true, 'link focuses its matching export button');
+      assert.deepEqual(downloads, [], 'opening the options and following a link do not download anything');
+
+      const pending = page.waitForEvent('download');
+      await page.keyboard.press('Enter');
+      const file = await pending;
+      assert.equal(file.suggestedFilename(), scenario.filename);
+      const text = await readFile(await file.path(), 'utf8');
+      for (const note of [scenario.work, scenario.decision, scenario.rationale, scenario.next]) {
+        assert.ok(text.includes(note), `download retains ${note}`);
+      }
+      assert.match(text, /Not a validated assessment, independent verification or approval to deploy/);
+      assert.equal(await next.inputValue(), scenario.next);
+      assert.equal(await page.locator('#changes-status').getAttribute('data-changed'), 'true', 'export leaves workflow edits unsaved');
+      if (scenario.name === 'pilot') {
+        const acceptableCase = text.match(/^C2 - [^\n]+\n([\s\S]*?)(?=^C3 - )/m)?.[1];
+        const problemCase = text.match(/^C3 - [^\n]+\n([\s\S]*?)(?=^C4 - )/m)?.[1];
+        assert.ok(acceptableCase?.includes(success) && problemCase?.includes(problem), 'pack preserves both reported observations in their own cases');
+        assert.match(acceptableCase, /^Reported status:\s*Observed - acceptable \(reported\)$/m);
+        assert.match(problemCase, /^Reported status:\s*Observed - problem \(reported\)$/m);
+        assert.match(text, /Keep the two source JSON files separately/);
+        assert.match(await page.locator('#test-results-changes').textContent(), /edits are only in this page/);
+      } else {
+        assert.match(text, /^AI Adoption Workbench decision record/m);
+        assert.doesNotMatch(text, /combined review pack|REPORTED TEST OBSERVATIONS/);
+      }
+      assert.deepEqual(downloads, [scenario.filename], 'only the separate export action downloads a file');
+      await writeFile(`${out}/${scenario.filename}`, text);
+    } finally {
+      await page.close();
+    }
+  }
+}
+
 try {
   const page = await browser.newPage({ viewport: { width: 320, height: 640 } });
   await page.goto(appURL('workbench/'));
@@ -188,6 +276,9 @@ try {
   console.log(`${engine}: both draft links focused Save draft without saving or changing notes; the separate save downloaded the latest notes.`);
   await draftPage.close();
 
+  await checkDecisionExportLinks();
+  console.log(`${engine}: the decision-step links focused the matching export buttons; both text downloads retained the expected evidence and approval caveats.`);
+
   for (const width of [320, 390]) for (const textSize of [100, 200]) {
     const context = await browser.newContext({ viewport: { width, height: 900 } });
     const page = await context.newPage();
@@ -216,6 +307,8 @@ try {
       await page.locator('#steps button').nth(index).click();
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, `step ${index + 1} reflows`);
     }
+    await page.getByText('See export options', { exact: true }).click();
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, 'expanded export options reflow');
     await context.close();
   }
   console.log(`${engine}: short start fits with ${spaceBelowWarning.toFixed(1)}px below the warning. Reflow passed (${results.length} combinations, all six steps).`);
