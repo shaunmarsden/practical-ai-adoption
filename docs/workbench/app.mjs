@@ -39,6 +39,9 @@ steps.forEach((step, index) => {
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
   });
+  const draftLink = element('a', 'Go to draft controls', panel);
+  draftLink.className = 'draft-controls-link';
+  draftLink.href = '#save-draft';
   for (const [id, label, hint, kind] of step.fields) {
     const group = element('div', '', panel);
     group.className = 'field';

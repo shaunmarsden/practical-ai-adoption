@@ -76,6 +76,74 @@ async function checkReopenLinks(page, links) {
   assert.deepEqual(dialogs, ['confirm', 'confirm', 'confirm', 'confirm']);
 }
 
+async function checkDraftControlLinks(page) {
+  await page.goto(appURL('workbench/'));
+  await page.getByRole('button', { name: 'Describe my task', exact: true }).click();
+  const observation = page.locator('#result-C3-expected');
+  const observationNote = 'FICTIONAL: check tool tags before the trial';
+  await observation.fill(observationNote);
+  const draftState = page.locator('#changes-status');
+  const resultState = page.locator('#test-results-changes');
+  const save = page.getByRole('button', { name: 'Save draft', exact: true });
+  const draftStatus = page.locator('#draft-status');
+  const readNotes = () => page.locator('#panels [name]').evaluateAll(fields =>
+    Object.fromEntries(fields.map(field => [field.name, field.value])));
+  const downloads = [];
+  const dialogs = [];
+  page.on('download', file => downloads.push(file.suggestedFilename()));
+  page.on('dialog', async dialog => {
+    dialogs.push(dialog.type());
+    await dialog.dismiss();
+  });
+
+  const shots = [
+    { field: '#work', note: 'FICTIONAL: Red Cove tool library stock check', area: '#panels', name: 'first-field' },
+    { field: '#issues', note: 'FICTIONAL: Red Cove counts are incomplete', area: '#notes > .actions', name: 'later-field' },
+  ];
+  for (const [index, { field, note, area, name }] of shots.entries()) {
+    if (index === 1) await page.getByRole('button', { name: '4. Measure results' }).click();
+    const input = page.locator(field);
+    await input.fill(note);
+    await input.evaluate(el => el.scrollIntoView({ block: 'center' }));
+    const snapshot = await readNotes();
+    assert.equal(snapshot[field.slice(1)], note);
+    const beforeStatus = await draftStatus.textContent();
+    assert.equal(await draftState.getAttribute('data-changed'), 'true');
+    const link = page.locator(area).getByRole('link', { name: 'Go to draft controls', exact: true });
+    const bounds = await link.boundingBox();
+    assert.ok(bounds && bounds.x >= 0 && bounds.x + bounds.width <= 320 && bounds.y >= 0 &&
+      bounds.y + bounds.height <= 640 && bounds.height >= 44, `${name}: the jump fits on screen`);
+    await page.screenshot({ path: `${out}/320-draft-${name}.png` });
+
+    if (index === 0) {
+      await link.focus();
+      await page.keyboard.press('Enter');
+    } else {
+      await link.click();
+    }
+    await page.waitForURL('**/#save-draft');
+    assert.equal(await save.evaluate(el => document.activeElement === el), true, 'jump focuses the existing Save draft button');
+    assert.equal(downloads.length, index, 'jump requests no download');
+    assert.equal(await draftStatus.textContent(), beforeStatus, 'jump does not announce a new save');
+    assert.equal(await draftState.getAttribute('data-changed'), 'true', 'jump does not change the save checkpoint');
+    assert.deepEqual(await readNotes(), snapshot, 'jump preserves all workflow notes');
+    assert.equal(await observation.inputValue(), observationNote, 'jump preserves the separate test observations');
+    assert.match(await resultState.textContent(), /edits are only in this page/);
+
+    const pending = page.waitForEvent('download');
+    await page.keyboard.press('Enter');
+    const file = await pending;
+    assert.equal(file.suggestedFilename(), 'ai-adoption-workbench-draft.json');
+    const payload = JSON.parse(await readFile(await file.path(), 'utf8'));
+    assert.deepEqual(payload.notes, snapshot, 'the separate save action downloads all current workflow notes');
+    assert.equal(await draftState.getAttribute('data-changed'), 'false');
+    assert.equal(await observation.inputValue(), observationNote);
+    assert.match(await resultState.textContent(), /edits are only in this page/, 'saving the draft leaves the observations unsaved');
+  }
+  assert.deepEqual(downloads, ['ai-adoption-workbench-draft.json', 'ai-adoption-workbench-draft.json']);
+  assert.deepEqual(dialogs, [], 'no leave or replacement prompt appeared');
+}
+
 try {
   const page = await browser.newPage({ viewport: { width: 320, height: 640 } });
   await page.goto(appURL('workbench/'));
@@ -114,6 +182,11 @@ try {
   await checkReopenLinks(page, reopenLinks);
   console.log(`${engine}: reopen links focused the existing pickers; wrong-file rejection, cancellation and separate restoration passed.`);
   await page.close();
+
+  const draftPage = await browser.newPage({ viewport: { width: 320, height: 640 } });
+  await checkDraftControlLinks(draftPage);
+  console.log(`${engine}: both draft links focused Save draft without saving or changing notes; the separate save downloaded the latest notes.`);
+  await draftPage.close();
 
   for (const width of [320, 390]) for (const textSize of [100, 200]) {
     const context = await browser.newContext({ viewport: { width, height: 900 } });
