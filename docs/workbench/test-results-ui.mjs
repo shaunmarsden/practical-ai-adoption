@@ -40,6 +40,11 @@ export function initialiseTestResults({ download, getNotes }) {
       textarea.rows = 2;
       textarea.maxLength = 5000;
       row[name] = textarea;
+      if (name === 'actual') {
+        const saveLink = make('a', 'Go to results save controls', fieldset);
+        saveLink.className = 'results-save-link';
+        saveLink.href = '#save-test-results';
+      }
     }
     controls.push({ id, row });
     fieldset.addEventListener('input', changed);

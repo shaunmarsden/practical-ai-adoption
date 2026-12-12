@@ -144,6 +144,63 @@ async function checkDraftControlLinks(page) {
   assert.deepEqual(dialogs, [], 'no leave or replacement prompt appeared');
 }
 
+async function checkResultsSaveLink(page) {
+  await page.goto(appURL('workbench/'));
+  await page.getByRole('button', { name: 'Describe my task', exact: true }).click();
+  const work = page.locator('#work');
+  const workflowNote = 'FICTIONAL: West Fen library queue notes';
+  await work.fill(workflowNote);
+  const activeCase = page.locator('fieldset').filter({ has: page.locator('#case-C3') });
+  const expected = activeCase.getByRole('textbox', { name: 'Expected behaviour and unacceptable result' });
+  const actual = activeCase.getByRole('textbox', { name: 'What actually happened' });
+  const expectedNote = 'FICTIONAL: Every ticket names a collection desk.';
+  const actualNote = 'FICTIONAL: One ticket omitted the desk.';
+  await activeCase.getByLabel('Reported status').selectOption('Observed - problem (reported)');
+  await expected.fill(expectedNote);
+  await actual.fill(actualNote);
+  const link = activeCase.getByRole('link', { name: 'Go to results save controls', exact: true });
+  for (const field of [expected, actual]) {
+    await field.evaluate(el => el.scrollIntoView({ block: 'center' }));
+    const box = await link.boundingBox();
+    assert.ok(box && box.y >= 0 && box.y + box.height <= 640 && box.height >= 44,
+      'results save link fits while editing the expectation or observation');
+  }
+  await page.screenshot({ path: `${out}/320-results-save-link.png` });
+
+  const downloads = [];
+  page.on('download', file => downloads.push(file.suggestedFilename()));
+  const resultState = page.locator('#test-results-changes');
+  const draftState = page.locator('#changes-status');
+  await link.focus();
+  await page.keyboard.press('Enter');
+  await page.waitForURL('**/#save-test-results');
+  const save = page.getByRole('button', { name: 'Save results JSON', exact: true });
+  assert.equal(await save.evaluate(el => el === document.activeElement), true, 'the link focuses the existing results save button');
+  assert.deepEqual(downloads, [], 'following the link does not request a download');
+  assert.equal(await work.inputValue(), workflowNote);
+  assert.equal(await expected.inputValue(), expectedNote);
+  assert.equal(await actual.inputValue(), actualNote);
+  assert.match(await resultState.textContent(), /edits are only in this page/);
+  assert.equal(await draftState.getAttribute('data-changed'), 'true');
+
+  const pending = page.waitForEvent('download');
+  await page.keyboard.press('Enter');
+  const file = await pending;
+  const results = JSON.parse(await readFile(await file.path(), 'utf8'));
+  const observation = results.cases.find(entry => entry.id === 'C3');
+  assert.equal(observation?.status, 'Observed - problem (reported)');
+  assert.equal(observation.expected, expectedNote);
+  assert.equal(observation.actual, actualNote);
+  assert.ok(!Object.hasOwn(results, 'notes') && !JSON.stringify(results).includes(workflowNote));
+  assert.match(await resultState.textContent(), /No newer test-result edits/);
+  assert.equal(await draftState.getAttribute('data-changed'), 'true', 'saving results leaves workflow edits unsaved');
+  assert.equal(await work.inputValue(), workflowNote);
+  const draft = JSON.parse((await saveFile(page, 'Save draft')).buffer.toString('utf8'));
+  assert.equal(draft.notes.work, workflowNote);
+  assert.ok(!Object.hasOwn(draft, 'cases') && !JSON.stringify(draft).includes(actualNote));
+  assert.deepEqual(downloads, ['ai-adoption-test-results.json', 'ai-adoption-workbench-draft.json']);
+}
+
 async function checkDecisionExportLinks() {
   const cases = [
     {
@@ -275,6 +332,11 @@ try {
   await checkDraftControlLinks(draftPage);
   console.log(`${engine}: both draft links focused Save draft without saving or changing notes; the separate save downloaded the latest notes.`);
   await draftPage.close();
+
+  const resultsPage = await browser.newPage({ viewport: { width: 320, height: 640 } });
+  await checkResultsSaveLink(resultsPage);
+  console.log(`${engine}: the case link focused Save results JSON without saving; each button downloaded only its own notes.`);
+  await resultsPage.close();
 
   await checkDecisionExportLinks();
   console.log(`${engine}: the decision-step links focused the matching export buttons; both text downloads retained the expected evidence and approval caveats.`);
