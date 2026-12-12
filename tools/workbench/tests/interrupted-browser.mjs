@@ -90,6 +90,9 @@ try {
     // Recover the two ORIGINAL downloaded files separately.
     await page.locator('#reopen-draft').setInputFiles({ name: 'saved-workflow.json', mimeType: 'application/json', buffer: Buffer.from(draftBytes) });
     await page.getByText('Draft reopened locally.', { exact: false }).waitFor();
+    assert.equal(await page.locator('#result-C3-expected').inputValue(), '', 'opening the draft leaves results empty');
+    await page.locator('#resume-test-results').click();
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'reopen-test-results', 'resume shortcut focuses the results picker');
     await page.locator('#reopen-test-results').setInputFiles({ name: 'saved-results.json', mimeType: 'application/json', buffer: Buffer.from(resultsBytes) });
     await page.getByText('Local test observations reopened.', { exact: false }).waitFor();
     assert.equal(await page.locator('#work').inputValue(), savedNotes.work);

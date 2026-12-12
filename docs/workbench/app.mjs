@@ -30,6 +30,12 @@ steps.forEach((step, index) => {
   const heading = element('h2', `${index + 1}. ${step.title}`, panel);
   heading.id = `step-${index}`;
   heading.tabIndex = -1;
+  if (index === 0) {
+    const resumeResults = element('a', 'Reopen test results', panel);
+    resumeResults.id = 'resume-test-results';
+    resumeResults.href = '#reopen-test-results';
+    resumeResults.hidden = true;
+  }
   element('p', step.intro, panel);
   const reading = element('p', 'Related reading: ', panel);
   step.links.forEach((link, i) => {
@@ -90,6 +96,7 @@ function values() {
 }
 function populate(data, kind) {
   notes = { ...data };
+  byId('resume-test-results').hidden = kind !== 'reopen';
   for (const [id, input] of controls) {
     input.value = notes[id];
     displayed.set(id, input.value);
@@ -313,6 +320,7 @@ byId('load-example').addEventListener('click', () => {
   onNotesEdited();
   byId('example-status').textContent = 'Invented example loaded. No AI pilot or human decision has happened. Save a draft to keep your edits.';
   byId('draft-status').textContent = '';
+  byId('resume-test-results').hidden = true;
   show(0);
 });
 byId('reset').addEventListener('click', () => {
