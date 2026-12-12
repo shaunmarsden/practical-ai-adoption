@@ -20,6 +20,8 @@ async function saveFile(page, button) {
 async function checkReopenLinks(page, links) {
   const work = page.locator('#work');
   const observation = page.locator('#result-C3-expected');
+  const resumeResults = page.locator('#resume-test-results');
+  assert.equal(await resumeResults.isVisible(), false, 'the recovery shortcut starts hidden');
   const readNotes = async () => [await work.inputValue(), await observation.inputValue()];
   const saved = ['FICTIONAL: Birch Quay allotment rota', 'FICTIONAL: count rota gaps before a trial'];
   const newer = ['FICTIONAL: newer allotment notes', 'FICTIONAL: newer test expectations'];
@@ -44,7 +46,14 @@ async function checkReopenLinks(page, links) {
     choice = 'dismiss';
     const picker = page.locator(`#${id}`);
     const message = page.locator(status);
-    await links[index].focus();
+    if (index === 1) {
+      assert.equal(await page.evaluate(() => document.activeElement.id), 'step-0', 'reopening a draft focuses step 1');
+      const box = await resumeResults.boundingBox();
+      assert.ok(box && box.x >= 0 && box.x + box.width <= 320 && box.y >= 0 &&
+        box.y + box.height <= 640 && box.height >= 44, 'the recovery shortcut is visible beside the reopened draft');
+      await page.screenshot({ path: `${out}/320-reopen-results-after-draft.png` });
+    }
+    await (index === 0 ? links[0] : resumeResults).focus();
     await page.keyboard.press('Enter');
     await page.waitForURL(`**/#${id}`);
     assert.equal(await page.evaluate(() => document.activeElement.id), id, 'Enter focuses the corresponding picker');
@@ -66,6 +75,7 @@ async function checkReopenLinks(page, links) {
     await picker.setInputFiles(files[index]);
     await message.filter({ hasText: /Reopening cancelled/ }).waitFor();
     assert.deepEqual(await readNotes(), expected, 'cancelling replacement preserves both sets of notes');
+    if (index === 0) assert.equal(await resumeResults.isVisible(), false, 'cancelling the draft reopen leaves the shortcut hidden');
 
     choice = 'accept';
     await picker.setInputFiles(files[index]);
@@ -73,6 +83,9 @@ async function checkReopenLinks(page, links) {
     expected[index] = saved[index];
     assert.deepEqual(await readNotes(), expected, 'reopening replaces only its own set of notes');
   }
+  await links[1].focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'reopen-test-results', 'opening link also reaches the results picker');
   assert.deepEqual(dialogs, ['confirm', 'confirm', 'confirm', 'confirm']);
 }
 
