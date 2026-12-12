@@ -32,7 +32,7 @@ Keep three measures separate:
 - **Appropriate use:** Eligible cases sampled and cases that followed the agreed route, including source checks and manual handling when appropriate. Show counts for AI-assisted and manual cases and reasons for exclusions. Track repeated use in ordinary periods where AI is suitable. A login cannot show whether a case followed the route.
 - **Outcomes and burden:** Accepted quality, exceptions, whole-job time and support effort compared over similar workloads. Use the [whole-task measurement guide](how-to-tell-whether-ai-actually-helped.md).
 
-Agree a sampling window and source before the intervention. Report missing cases and avoid publishing small groups that expose individuals. Recheck during a later ordinary period and after changes in staffing, tool version or workflow. Keep the route if quality, permission and effort still support it. Narrow, pause or retire it when review fails, benefit disappears or the process changes. Keep a named owner for support and a date for the next decision.
+Agree a sampling window and source before the intervention. Report missing cases and avoid publishing small groups that expose individuals. Recheck during a later ordinary period and after changes in staffing, tool version or workflow. Keep the route if quality, permission and effort still support it. Narrow, pause or retire it when review fails, benefit disappears or the process changes. Keep a named owner for support and a date for the next decision. Use the [post-launch decision record](../worksheets/ai-post-launch-review.md) to document the decision and track handover and closure.
 
 ## Evidence and its limits
 
