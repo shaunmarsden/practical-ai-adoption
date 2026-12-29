@@ -1,0 +1,35 @@
+[
+  {
+    "name": "Fictional Rillford - June catalogue",
+    "manual": {
+      "production_minutes": 8,
+      "review_minutes": 3,
+      "rework_minutes": 1,
+      "acceptance": 1
+    },
+    "assisted": {
+      "production_minutes": 3,
+      "review_minutes": 4,
+      "rework_minutes": 1,
+      "acceptance": 1
+    },
+    "setup_cash": 0,
+    "setup_internal_cost": 480,
+    "months": [
+      {
+        "accepted_output": 200,
+        "assisted_share": 0.75,
+        "extra_operating_hours": 2,
+        "usable_share": 0.5,
+        "redeployed_hours": 4,
+        "avoidable_spend_hours": 0,
+        "avoidable_cost_per_hour": 0,
+        "incremental_contribution": 0,
+        "verified_benefit": 0,
+        "verification_reference": "",
+        "recurring_cash": 60,
+        "recurring_internal_cost": 60
+      }
+    ]
+  }
+]
