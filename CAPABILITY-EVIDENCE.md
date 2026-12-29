@@ -1,5 +1,7 @@
 # Professional capability and evidence index
 
+Inspect [technical controls and public sibling work](portability/README.md) for design, implementation, procurement and evaluation evidence. The catalogue records where a simulation ends and what needs separate verification.
+
 Use this portfolio to inspect work products and ask how decisions were made. It documents AI-assisted work. A file cannot establish who could perform the work unaided, a client's experience, a qualification or a commercial result.
 
 For a short review, open one work sample and its check side by side. Ask what evidence would reverse the recommendation. The final column identifies what still needs proof.
