@@ -57,6 +57,7 @@ jobs:
             if curl --fail --silent http://localhost:8765/pilot-readiness/ > /dev/null; then break; fi
             sleep 1
           done
+          node tools/portfolio.mjs
           npm run test:browser
           npm run test:workbench:diagnostics
           BASE_URL=http://localhost:8765 EXPECTED_COMMIT="$GITHUB_SHA" RELEASE_OUTPUT=test-results/workbench-release npm run test:workbench:live
