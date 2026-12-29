@@ -65,6 +65,7 @@ Some guides in this section adapt independently written working material from th
 | Who owns AI adoption and what to do when use drops | [Own and sustain AI adoption](guides/own-and-sustain-ai-adoption.md) |
 | Which AI uses to allow and how to handle incidents and changes | [Govern AI use at work](guides/govern-organisational-ai-use.md) |
 | How to redesign work that passes between teams | [Redesign a workflow across teams](workflow-transformation/README.md) |
+| How to move from an approved change to routine operation | [Plan delivery and operational handover](organisational-delivery/README.md) |
 | How to help employees, managers and builders practise safely | [Build role-based AI capability](guides/build-role-based-ai-capability.md) |
 | Whether low use reflects tool fit, working conditions, skill or approval | [Diagnose why team AI adoption is not working](guides/diagnose-why-team-ai-adoption-is-not-working.md) |
 
