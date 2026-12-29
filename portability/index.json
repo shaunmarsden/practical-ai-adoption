@@ -1,0 +1,149 @@
+[
+  {
+    "id": "willow",
+    "capability": "Governance",
+    "problem": "restart drafting mistaken send",
+    "limit": "fictional authority",
+    "url": "https://github.com/shaunmarsden/practical-ai-adoption/blob/d24f747518ca20379115972ef47f7aaa812e65f1/case-studies/fictional-ai-governance-decisions.md"
+  },
+  {
+    "id": "finance",
+    "capability": "Financial modelling",
+    "problem": "paid cover payback",
+    "limit": "conditional forecast",
+    "url": "https://github.com/shaunmarsden/practical-ai-adoption/blob/d24f747518ca20379115972ef47f7aaa812e65f1/case-studies/fictional-ai-workflow-finances.md"
+  },
+  {
+    "id": "design",
+    "capability": "Architecture",
+    "problem": "agent budget training record",
+    "limit": "proposed read boundaries",
+    "url": "https://github.com/shaunmarsden/practical-ai-adoption/blob/d24f747518ca20379115972ef47f7aaa812e65f1/architecture/assistant.md"
+  },
+  {
+    "id": "demo",
+    "capability": "Integration",
+    "problem": "lost booking receipt",
+    "limit": "SQLite simulation",
+    "url": "https://github.com/shaunmarsden/practical-ai-adoption/blob/d24f747518ca20379115972ef47f7aaa812e65f1/demonstrations/README.md"
+  },
+  {
+    "id": "eval",
+    "capability": "Evaluation",
+    "problem": "test unsupported claims refusal",
+    "limit": "synthetic replay",
+    "url": "https://github.com/shaunmarsden/practical-ai-adoption/blob/d24f747518ca20379115972ef47f7aaa812e65f1/evaluation-engineering/README.md"
+  },
+  {
+    "id": "platform",
+    "capability": "Procurement",
+    "problem": "enterprise retention terms",
+    "limit": "verify current contract",
+    "url": "https://github.com/shaunmarsden/practical-ai-adoption/blob/d24f747518ca20379115972ef47f7aaa812e65f1/enterprise-platforms/selection.md"
+  },
+  {
+    "id": "delivery",
+    "capability": "Delivery",
+    "problem": "deputy handover",
+    "limit": "fictional support rehearsal",
+    "url": "https://github.com/shaunmarsden/practical-ai-adoption/blob/d24f747518ca20379115972ef47f7aaa812e65f1/organisational-delivery/bracken-quay.md"
+  },
+  {
+    "id": "strategy",
+    "capability": "Strategy",
+    "problem": "prioritise scarce investment",
+    "limit": "decision aid",
+    "url": "https://github.com/shaunmarsden/practical-ai-adoption/blob/d24f747518ca20379115972ef47f7aaa812e65f1/guides/plan-organisational-ai-investment.md"
+  },
+  {
+    "id": "adoption",
+    "capability": "Change",
+    "problem": "sustained use reviewer",
+    "limit": "fictional intervention",
+    "url": "https://github.com/shaunmarsden/practical-ai-adoption/blob/d24f747518ca20379115972ef47f7aaa812e65f1/examples/ternwick-adoption-ownership-example.md"
+  },
+  {
+    "id": "discovery",
+    "capability": "Discovery",
+    "problem": "interview process owners",
+    "limit": "blank questions",
+    "url": "https://github.com/shaunmarsden/practical-ai-adoption/blob/d24f747518ca20379115972ef47f7aaa812e65f1/organisational-discovery/interviews.md"
+  },
+  {
+    "id": "process",
+    "capability": "Process design",
+    "problem": "duplicate transaction approval",
+    "limit": "paper design",
+    "url": "https://github.com/shaunmarsden/practical-ai-adoption/blob/d24f747518ca20379115972ef47f7aaa812e65f1/workflow-transformation/commercial.md"
+  },
+  {
+    "id": "retire",
+    "capability": "Operations",
+    "problem": "retire workflow",
+    "limit": "blank record",
+    "url": "https://github.com/shaunmarsden/practical-ai-adoption/blob/d24f747518ca20379115972ef47f7aaa812e65f1/worksheets/ai-post-launch-review.md"
+  },
+  {
+    "id": "research",
+    "capability": "Research",
+    "problem": "productivity studies",
+    "limit": "see publication versions",
+    "url": "https://github.com/shaunmarsden/practical-ai-adoption/blob/d24f747518ca20379115972ef47f7aaa812e65f1/research/adoption-index.md"
+  },
+  {
+    "id": "cases",
+    "capability": "Consulting",
+    "problem": "challenge consulting forecasts",
+    "limit": "internal review",
+    "url": "https://github.com/shaunmarsden/practical-ai-adoption/blob/d24f747518ca20379115972ef47f7aaa812e65f1/case-studies/engagements/review.md"
+  },
+  {
+    "id": "pilot",
+    "capability": "Pilot assessment",
+    "problem": "pilot readiness",
+    "limit": "cannot verify truthful inputs",
+    "url": "https://github.com/shaunmarsden/practical-ai-adoption/blob/d24f747518ca20379115972ef47f7aaa812e65f1/tools/pilot-readiness/README.md"
+  },
+  {
+    "id": "workbench",
+    "capability": "Facilitation",
+    "problem": "local decision record",
+    "limit": "no reader evidence",
+    "url": "https://github.com/shaunmarsden/practical-ai-adoption/blob/d24f747518ca20379115972ef47f7aaa812e65f1/tools/workbench/README.md"
+  },
+  {
+    "id": "commercial",
+    "capability": "Commercial discovery",
+    "problem": "sales business case",
+    "limit": "worked review",
+    "url": "https://github.com/shaunmarsden/practical-ai-sales-workflows/blob/c69215d66fc36ebbeccd9757e071e02ff665b615/evaluations/aldercroft-business-case-review.md"
+  },
+  {
+    "id": "team",
+    "capability": "Team adoption",
+    "problem": "review team experiment",
+    "limit": "prompt for judgement",
+    "url": "https://github.com/shaunmarsden/ai-for-commercial-teams/blob/76b32e380a7a9135c63ee58692cfc5b4bfc54bda/checks/team-experiment-review.md"
+  },
+  {
+    "id": "bench",
+    "capability": "Comparison",
+    "problem": "fair comparison method",
+    "limit": "protocol only",
+    "url": "https://github.com/shaunmarsden/sales-proof-bench/blob/12f5d44b51ac8ec4edb3d2a37941d563a20a0650/methods/fair-comparison.md"
+  },
+  {
+    "id": "public",
+    "capability": "Portfolio",
+    "problem": "human approval portfolio example",
+    "limit": "presentation only",
+    "url": "https://github.com/shaunmarsden/portfolio/blob/ee00b58edd8d65b6fb082ad69d25604ee89c32b0/human-approved-workflow.html"
+  },
+  {
+    "id": "router",
+    "capability": "Tool selection",
+    "problem": "choose sibling tools",
+    "limit": "routing guidance",
+    "url": "https://github.com/shaunmarsden/sibling-projects/blob/086bb6ad097aa05a122b48e5e020ff35619352fc/ROUTER.md"
+  }
+]

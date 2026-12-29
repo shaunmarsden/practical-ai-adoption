@@ -1,0 +1,12 @@
+Who can restart drafting after a mistaken send? | willow | willow
+How does paid cover affect payback? | finance | finance
+How do I challenge a sales business case? | commercial | commercial,cases
+Where is the fair comparison method? | bench | bench
+How do I review a team experiment? | team | team
+What happens after a lost booking receipt? | demo | demo
+Where is the human approval portfolio example? | public | public,process
+Which test checks unsupported claims and refusal? | eval | eval
+Can the agent spend more than its budget? | design | design
+How do I verify enterprise retention terms? | platform | platform
+Which case covers deputy handover? | delivery | delivery,commercial
+Where are audited client outcomes? | - | -

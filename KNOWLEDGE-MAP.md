@@ -1,5 +1,7 @@
 # Practical AI adoption knowledge map
 
+For technical choices use the [architecture designs](architecture/README.md), [local workflows](demonstrations/README.md), [enterprise buying checks](enterprise-platforms/selection.md) and [release replay](evaluation-engineering/README.md). Find commercial counterparts in the [public catalogue](portability/README.md).
+
 Start with the decision you have to make. Each row identifies a working document and a way to challenge it. The cases are fictional. Use the [capability index](CAPABILITY-EVIDENCE.md) to inspect evidence behind the work and the [research index](research/adoption-index.md) to inspect published sources.
 
 | Decision | Working document | Challenge to follow |

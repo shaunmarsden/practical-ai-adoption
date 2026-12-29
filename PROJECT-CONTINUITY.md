@@ -1,5 +1,7 @@
 # Project continuity and next development cycle
 
+The [29 December 2026 recovery guide](portability/README.md) covers merged packages through d24f747, pinned public sibling files, local restoration and a fresh assistant prompt. Refresh main and open PRs before treating any roadmap below as current.
+
 This document lets a new maintainer, coding assistant or future ChatGPT conversation continue **Practical AI Adoption** without relying on the original chat history. It contains public project facts and decisions only. It is not evidence of customer use, income, external validation or personal account ownership.
 
 ## Start here
