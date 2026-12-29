@@ -51,6 +51,8 @@ Decision, owner and what evidence is still needed:
 
 A fictional team uses AI to draft supplier summaries. The draft is quick, but staff wait for a missing approval before they can use it. Mapping one routine request and one disputed request may show that clarifying the approval route would help more than a better prompt. This is a hypothetical explanation, not a measured result or a finding about a real organisation.
 
+If work waits between teams, use [Redesign a workflow across teams](../workflow-transformation/README.md) to map dependencies and agree who handles exceptions.
+
 After tracing the work, use [the controlled team-pilot guide](run-a-controlled-team-ai-pilot.md) to plan a permitted comparison. When AI is only preparing a draft, use [the human-reviewed workflow guide](from-a-prompt-to-a-useful-workflow.md).
 
 **Evidence boundary:** The question bank was created as independent learning material on 20th October 2026. This adaptation has not been run with a real team, scored or independently validated.
