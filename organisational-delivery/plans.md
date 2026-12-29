@@ -45,3 +45,19 @@ Reconcile opening work plus new arrivals against unique completed items plus wor
 - Staff informed by whom, first routine review date, measures and person deciding whether to continue:
 
 See the [worked decision](bracken-quay.md) and [playbook](README.md).
+
+## Shift handover sheet
+
+Attach this to the acceptance record for each [rollout group](rollout.md). Give the incoming lead enough information to run the next shift without the project team. Reference restricted records by ID.
+
+| Incoming lead to confirm | Record the answer, evidence location and time checked |
+| --- | --- |
+| What runs now? | Site, hours, queue, approved configuration, expiry and excluded tasks: |
+| Who is on duty? | Operator, independent reviewer, deputies, support hours, first contact and escalation if unanswered: |
+| What did we inherit? | Last reconciled ID list, open and uncertain items, owner of each, next check and actions that must not be repeated: |
+| What can stop us? | Live measures, last reading, overdue checks, permission changes, pause authority and manual capacity today: |
+| How do we recover? | Location of tested switch, who can use it, evidence that queued work stops, manual instructions and restart decision reference: |
+| What did we demonstrate? | Incoming lead and deputy find a case, raise a ticket, reject an incorrect result and recover an interrupted item. Record actual help needed: |
+| Who accepts the shift? | Outgoing and incoming leads, time, refusal or acceptance, outstanding actions and next update: |
+
+If the incoming team lacks a required control, pause the affected use even if project support remains available. A handover signature cannot renew an expired approval.
