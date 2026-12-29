@@ -4,6 +4,8 @@
 
 This guide adapts an unvalidated *AI Adoption and Change Diagnostic* from the private Personal AI Knowledge Base. It is a **diagnostic prompt for investigation**, not a scored maturity model or a claim about any particular organisation.
 
+If the problem crosses departments, use the [discovery toolkit](../organisational-discovery/README.md) to compare accounts with records before recommending a change.
+
 ## Write down the decision
 
 What work or service outcome is the team trying to improve? Who owns that outcome, who uses the tool, who can change the process, and what decision is needed now?
