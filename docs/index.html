@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sort the Notes Yourself: Practical AI Adoption</title>
-<meta name="description" content="Nine claims from one set of fictional meeting notes. Decide what is confirmed, what needs checking and what the notes disagree about, then see where an AI prompt got it wrong.">
+<title>Practical AI Adoption | Guides, tools and Sort the Notes Yourself</title>
+<meta name="description" content="Explore AI at work through practical guides, fictional consulting cases, a planning workbench and a pilot readiness assessment. Practise checking nine claims from meeting notes.">
 <link rel="icon" href="pilot-readiness/icon.svg" type="image/svg+xml">
 <style>
   :root {
-    --bg: #faf9f7;
+    --bg: #faf9f4;
     --panel: #ffffff;
     --border: #e5e1da;
-    --ink: #2a2620;
-    --ink-soft: #6b655a;
-    --accent: #b5541f;
+    --ink: #15392f;
+    --ink-soft: #40594f;
+    --accent: #135d4d;
     --confirmed: #2f6b4f;
     --confirmed-bg: #e6f0ea;
     --checking: #855900;
@@ -33,23 +33,8 @@
     line-height: 1.55;
   }
   a { color: var(--accent); }
-  header.top {
-    max-width: 980px;
-    margin: 0 auto;
-    padding: 48px 24px 8px;
-  }
-  header.top .kicker {
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-soft);
-    margin-bottom: 10px;
-  }
-  header.top h1 { font-size: 32px; margin: 0 0 14px; line-height: 1.2; }
-  header.top p { max-width: 660px; color: var(--ink-soft); font-size: 16px; }
-  header.top .backlink { display: inline-block; margin-top: 6px; font-size: 14px; }
-  main.stage {
-    max-width: 980px;
+  .stage {
+    max-width: 1168px;
     margin: 24px auto 0;
     padding: 0 24px;
     display: grid;
@@ -58,7 +43,7 @@
     align-items: start;
   }
   @media (max-width: 820px) {
-    main.stage { grid-template-columns: 1fr; }
+    .stage { grid-template-columns: 1fr; }
     #quiz { order: -1; }
     #quiz .quote { display: block; }
   }
@@ -68,7 +53,7 @@
     border-radius: 12px;
     padding: 20px;
   }
-  .panel h2 {
+  .panel h3 {
     font-size: 13px;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -156,7 +141,7 @@
   .tally { font-size: 15px; color: var(--ink-soft); }
   .tally li { margin-bottom: 6px; }
   footer {
-    max-width: 980px;
+    max-width: 1168px;
     margin: 36px auto 60px;
     padding: 24px;
     border-top: 1px solid var(--border);
@@ -166,7 +151,7 @@
   footer a { font-weight: 600; }
   footer ul { padding-left: 20px; }
   .next-step {
-    max-width: 980px;
+    max-width: 1168px;
     margin: 28px auto 0;
     padding: 0 24px;
     text-align: center;
@@ -182,39 +167,76 @@
   }
   .next-step p { color: var(--ink-soft); margin: 10px auto 0; max-width: 580px; }
 </style>
+<link rel="stylesheet" href="home.css">
 </head>
-<body>
+<body id="top">
+<a class="skip" href="#routes">Skip to guides and tools</a>
+<header><div class="wrap bar">
+  <a class="brand" href="#top"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><path fill="#176052" d="M1 1h14v14H1zm16 16h14v14H17zM1 17h14v14H1z"/><circle fill="#b45221" cx="24" cy="8" r="7"/></svg>Practical AI Adoption</a>
+  <nav aria-label="Quick links">
+    <a href="#exercise">Meeting notes exercise</a>
+    <a href="https://github.com/shaunmarsden/practical-ai-adoption">GitHub <span aria-hidden="true">&nearr;</span></a>
+  </nav>
+</div></header>
 
-<header class="top">
-  <div class="kicker">Practical AI Adoption &nbsp; / &nbsp; <a href="portfolio/">Organisational AI portfolio</a></div>
-  <p><strong><a href="https://github.com/shaunmarsden/practical-ai-adoption/blob/main/guides/you-have-been-given-ai-at-work.md">First time? Try one ordinary task</a></strong></p>
-  <h1>Sort the Notes Yourself</h1>
-  <p>This page holds one person's meeting notes, written up after a project catch-up. They are fictional. Nine claims come out of the notes, and each belongs in one of three places: something the notes settle, something that only sounds settled, or something the notes contradict themselves about. Have a go at sorting them. Then see which three an AI prompt put in the wrong column, and why that prompt had to be rewritten.</p>
-  <a class="backlink" href="https://github.com/shaunmarsden/practical-ai-adoption">&larr; Back to the repository</a>
-</header>
-
-<aside style="max-width:980px;margin:20px auto;padding:0 24px">
-  <p><a href="workbench/">Open the AI Adoption Workbench</a> to describe work, compare options and keep a local decision record. This is a planning aid, not approval.</p>
-  <p><a href="pilot-readiness/">Assess current AI pilot evidence before considering wider use</a> - ten current-condition checks, explicit material issues and a downloadable report.</p>
-  <p>Looking for help with your own work? <a href="https://github.com/shaunmarsden/practical-ai-adoption#follow-a-practical-adoption-path">Find a guide for your next step</a>, from a first task to a team decision.</p>
-</aside>
-<main class="stage">
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>Make better decisions<br> about <em>AI at work.</em></h1>
+      <p>Start with one task, compare ways to improve it and check whether AI actually helps.</p>
+      <a class="starter" href="https://github.com/shaunmarsden/practical-ai-adoption/blob/main/guides/you-have-been-given-ai-at-work.md">First time? Try one ordinary task <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <img src="desk.svg" alt="" width="460" height="300">
+  </div>
+  <nav class="wrap routes" id="routes" aria-label="Guides and tools">
+    <a href="portfolio/">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 12h32v22H4zM13 12V7h14v5M4 20q16 7 32 0M18 21h4v5h-4z"/></svg>
+      <strong>Organisational AI portfolio</strong>
+      <span>Explore four fictional cases and the evidence behind each decision.</span>
+    </a>
+    <a href="https://github.com/shaunmarsden/practical-ai-adoption#find-the-guide-you-need">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 11Q11 6 4 9v22q8-3 16 2 8-5 16-2V9q-8-3-16 2v22M9 15l6 1m-6 5 6 1m10-6 6-1m-6 7 6-1"/></svg>
+      <strong>Practical guides</strong>
+      <span>Write a clearer brief, check an AI response or choose a team task.</span>
+    </a>
+    <a href="workbench/">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 10h30M5 20h30M5 30h30"/><g fill="var(--tile)"><circle cx="13" cy="10" r="4"/><circle cx="27" cy="20" r="4"/><circle cx="16" cy="30" r="4"/></g></svg>
+      <strong>Open the AI Adoption Workbench</strong>
+      <span>Compare options, plan a trial and save a local decision record.</span>
+    </a>
+    <a href="pilot-readiness/">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 8H7v28h26V8h-7M14 5h12v7H14zM13 23l5 5 9-10"/></svg>
+      <strong>Pilot Readiness Assessment</strong>
+      <span>Check ten conditions and export a report for human review.</span>
+    </a>
+  </nav>
+  <div class="practice">
+    <div class="wrap" id="exercise" tabindex="-1">
+      <div class="eyebrow">Meeting notes exercise</div>
+      <h2>Sort the Notes Yourself</h2>
+      <p>Sort nine claims from a fictional meeting into three groups. Which are confirmed, which need checking and where do the notes disagree? Compare your answers with the three mistakes an AI prompt made.</p>
+    </div>
+    <noscript><p class="wrap">Enable JavaScript to practise, or <a href="https://github.com/shaunmarsden/practical-ai-adoption/blob/main/examples/netherford-internal-update-example.md">read the worked example</a>.</p></noscript>
+    <div class="stage">
   <section class="panel">
-    <h2>The notes, exactly as they were taken</h2>
+    <h3>The notes, exactly as they were taken</h3>
     <div id="notes"></div>
   </section>
   <section class="panel" id="quiz">
     <p class="progress" id="progress"></p>
     <div id="body"></div>
   </section>
-</main>
+    </div>
 
 <div class="next-step">
   <a class="try-button" href="https://github.com/shaunmarsden/practical-ai-adoption/blob/main/guides/you-have-been-given-ai-at-work.md">Use the Starter on Your Own Notes</a>
   <p>The rewritten prompt is in the guide, ready to copy. Bring notes you're allowed to put in the tool your organisation has approved.</p>
 </div>
 
+  </div>
+</main>
 <footer>
+  <a href="#top">Back to top &uarr;</a>
   <p><strong>Nothing on this page is a live AI call.</strong> This page makes no AI requests and uses no backend. The sorting you're marked against, and the three mistakes shown at the end, come from a run I recorded and scored in this repository before this page existed.</p>
   <p><strong>What the result shows.</strong> Rewriting the prompt fixed the fault it was written for: all three misfiled items moved to the right column. It did not make the prompt better than asking plainly. On the same notes, an ordinary "can you write this up as an update for the team please" scored 30 out of 30 against the rewritten starter's 29. The same plain prompt had scored 29 the run before, on identical notes. A one point swing with nothing changed is as big as the difference the test set out to measure. Use the starter for the habit of sorting, not because it's more accurate than asking plainly.</p>
   <ul>
