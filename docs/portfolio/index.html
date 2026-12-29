@@ -12,7 +12,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap">
 <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><path fill="#176052" d="M1 1h14v14H1zm16 16h14v14H17zM1 17h14v14H1z"/><circle fill="#b45221" cx="24" cy="8" r="7"/></svg>Practical AI Adoption</a>
-<nav aria-label="Portfolio"><a href="#cases">Case studies</a><a href="#resources">Resources</a><a href="#evidence">Evidence</a></nav>
+<nav aria-label="Portfolio"><a href="#cases">Case studies</a><a href="#technical">Technical work</a><a href="#resources">Resources</a><a href="#evidence">Evidence</a></nav>
 </div></header>
 <main class="wrap" id="main">
 <div class="intro"><h1>Organisational AI portfolio</h1>
@@ -65,6 +65,45 @@
 <a href="https://github.com/shaunmarsden/practical-ai-adoption/blob/main/case-studies/engagements/mere.md">Read the insurance brief</a></article>
 </div>
 </section>
+<section id="technical">
+<div class="label">Technical work</div>
+<h2>From design choice to release decision</h2>
+<p>Four fictional problems. Follow the links to the decisions and tests. Run the commands from the repository root with Python 3.10 or later and SQLite support. All processing is local. Model responses are simulated.</p>
+<div class="grid">
+<article>
+<h3>Who owns a new enquiry?</h3>
+<p>At Flint Parade, ownership follows the account, territory and rota. Fixed rules keep an agent out of a decision it cannot improve.</p>
+<a href="https://github.com/shaunmarsden/practical-ai-adoption/blob/main/architecture/commercial.md">Trace the allocation design</a>
+<details><summary>Check the design rules</summary>
+<p><code>python3 -m unittest discover -s architecture</code></p>
+<p>15 checks across four designs exercise <a href="https://github.com/shaunmarsden/practical-ai-adoption/blob/main/architecture/test_designs.py">policy examples</a>. They cannot prove a live integration will withstand concurrent writes.</p></details>
+</article>
+<article>
+<h3>Did the booking go through?</h3>
+<p>A lost receipt could cause a second reservation. Check the booking before retrying. The same local run shows clause retrieval and a human stock decision.</p>
+<a href="https://github.com/shaunmarsden/practical-ai-adoption/blob/main/demonstrations/README.md">Run the three workflows</a>
+<details><summary>Inspect the audit trail</summary>
+<p><code>python3 demonstrations/run.py --review</code></p>
+<p>Enter reject and inspect the audit. Run <code>python3 -m unittest discover -s demonstrations</code> for 12 checks of the <a href="https://github.com/shaunmarsden/practical-ai-adoption/blob/main/demonstrations/workflows.py">SQLite simulations</a>. No supplier receives a booking.</p></details>
+</article>
+<article>
+<h3>Would a new assistant help?</h3>
+<p>At Tide Arch, conflicting policies and stale access undermine search. Correct the records and retest access before paying for an agent.</p>
+<a href="https://github.com/shaunmarsden/practical-ai-adoption/blob/main/enterprise-platforms/decisions.md">Compare four buying decisions</a>
+<details><summary>Check the assumptions</summary>
+<p><code>python3 enterprise-platforms/check.py</code></p>
+<p>Check 29 <a href="https://github.com/shaunmarsden/practical-ai-adoption/blob/main/enterprise-platforms/sources.md">source references</a>, local links and fictional costs. Confirm current terms and permissions separately with the supplier.</p></details>
+</article>
+<article>
+<h3>Should a quoting change ship?</h3>
+<p>Hold the release. Only five of twelve simulated observations pass. Both cost and latency exceed the agreed limits.</p>
+<a href="https://github.com/shaunmarsden/practical-ai-adoption/blob/main/evaluation-engineering/sample-report.json">Inspect the failed checks</a>
+<details><summary>Reproduce the hold</summary>
+<p><code>python3 evaluation-engineering/evaluate.py</code></p>
+<p>Expect HOLD and exit 1. Add <code>--candidate baseline.json</code> for HUMAN REVIEW and exit 0. The <a href="https://github.com/shaunmarsden/practical-ai-adoption/blob/main/evaluation-engineering/release.md">release record</a> explains why replay alone cannot authorise launch.</p></details>
+</article>
+</div>
+</section>
 <section id="resources"><div class="label">Working documents</div><h2>Apply the approach</h2>
 <div class="links">
 <a href="https://github.com/shaunmarsden/practical-ai-adoption/blob/main/organisational-discovery/interviews.md">Interview teams</a>
@@ -74,7 +113,7 @@
 <a href="https://github.com/shaunmarsden/practical-ai-adoption/blob/main/organisational-delivery/rollout.md">Plan a staged rollout</a>
 <a href="https://github.com/shaunmarsden/practical-ai-adoption/blob/main/worksheets/ai-post-launch-review.md">Review or retire a workflow</a>
 </div>
-<p>For the full sequence, <a href="https://github.com/shaunmarsden/practical-ai-adoption/blob/main/KNOWLEDGE-MAP.md">browse the knowledge map</a>. To record your own decision, <a href="../workbench/">open the Workbench</a>.</p>
+<p>For the full sequence, <a href="https://github.com/shaunmarsden/practical-ai-adoption/blob/main/KNOWLEDGE-MAP.md">browse the knowledge map</a>. To record your own decision, <a href="../workbench/">open the Workbench</a>. For practical guides and the Pilot Readiness Assessment, <a href="../">return to the homepage</a>.</p>
 </section>
 <section id="evidence"><div class="label">Evidence and limits</div><h2>Inspect the work</h2>
 <p>These AI-assisted work samples use invented organisations and figures. They demonstrate how to approach a decision. They provide no evidence of client results, independent validation or unaided professional performance.</p>
