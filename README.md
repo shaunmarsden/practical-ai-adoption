@@ -113,7 +113,7 @@ The [Thornfield Team Connect example](examples/thornfield-team-connect-prompting
 
 [Read the scored review](evaluations/thornfield-team-connect-prompting-review.md): ordinary prompt **24/30**, guide-informed **30/30**. Neither output failed automatically. I ran each prompt once and scored both outputs myself. This is one fictional test, not proof of a real business benefit.
 
-Rather try checking an output yourself? [Sort nine claims from made-up meeting notes](https://shaunmarsden.github.io/practical-ai-adoption/). An AI prompt got three wrong, so I rewrote it. The page shows that an ordinary prompt still matched the rewritten one.
+Rather try checking an output yourself? [Sort nine claims from made-up meeting notes](https://shaunmarsden.github.io/practical-ai-adoption/#exercise). An AI prompt got three wrong, so I rewrote it. The page shows that an ordinary prompt still matched the rewritten one.
 
 ## What is actually proven, and what is not
 
