@@ -1,0 +1,200 @@
+[
+  {
+    "name": "B1 fictional forecast",
+    "manual": {
+      "production_minutes": 20,
+      "review_minutes": 7,
+      "rework_minutes": 3,
+      "acceptance": 1
+    },
+    "assisted": {
+      "production_minutes": 10,
+      "review_minutes": 9,
+      "rework_minutes": 3,
+      "acceptance": 1
+    },
+    "setup_cash": 90,
+    "setup_internal_cost": 210,
+    "months": [
+      {
+        "accepted_output": 60,
+        "assisted_share": 0.5,
+        "extra_operating_hours": 2,
+        "usable_share": 0,
+        "redeployed_hours": 0,
+        "avoidable_spend_hours": 0,
+        "avoidable_cost_per_hour": 0,
+        "incremental_contribution": 0,
+        "verified_benefit": 0,
+        "verification_reference": "",
+        "recurring_cash": 120,
+        "recurring_internal_cost": 70
+      }
+    ]
+  },
+  {
+    "name": "B2 fictional forecast",
+    "manual": {
+      "production_minutes": 20,
+      "review_minutes": 7,
+      "rework_minutes": 3,
+      "acceptance": 1
+    },
+    "assisted": {
+      "production_minutes": 10,
+      "review_minutes": 16,
+      "rework_minutes": 6,
+      "acceptance": 1
+    },
+    "setup_cash": 90,
+    "setup_internal_cost": 210,
+    "months": [
+      {
+        "accepted_output": 60,
+        "assisted_share": 0.5,
+        "extra_operating_hours": 2,
+        "usable_share": 0,
+        "redeployed_hours": 0,
+        "avoidable_spend_hours": 0,
+        "avoidable_cost_per_hour": 0,
+        "incremental_contribution": 0,
+        "verified_benefit": 0,
+        "verification_reference": "",
+        "recurring_cash": 120,
+        "recurring_internal_cost": 70
+      }
+    ]
+  },
+  {
+    "name": "K1 fictional forecast",
+    "manual": {
+      "production_minutes": 8,
+      "review_minutes": 3,
+      "rework_minutes": 1,
+      "acceptance": 1
+    },
+    "assisted": {
+      "production_minutes": 3,
+      "review_minutes": 2,
+      "rework_minutes": 1,
+      "acceptance": 1
+    },
+    "setup_cash": 100,
+    "setup_internal_cost": 300,
+    "months": [
+      {
+        "accepted_output": 600,
+        "assisted_share": 0.5,
+        "extra_operating_hours": 6,
+        "usable_share": 0.6666666666666667,
+        "redeployed_hours": 0,
+        "avoidable_spend_hours": 16,
+        "avoidable_cost_per_hour": 25,
+        "incremental_contribution": 0,
+        "verified_benefit": 0,
+        "verification_reference": "",
+        "recurring_cash": 180,
+        "recurring_internal_cost": 150
+      }
+    ]
+  },
+  {
+    "name": "K2 fictional forecast",
+    "manual": {
+      "production_minutes": 8,
+      "review_minutes": 3,
+      "rework_minutes": 1,
+      "acceptance": 1
+    },
+    "assisted": {
+      "production_minutes": 3,
+      "review_minutes": 2,
+      "rework_minutes": 1,
+      "acceptance": 1
+    },
+    "setup_cash": 100,
+    "setup_internal_cost": 300,
+    "months": [
+      {
+        "accepted_output": 600,
+        "assisted_share": 0.5,
+        "extra_operating_hours": 6,
+        "usable_share": 0,
+        "redeployed_hours": 0,
+        "avoidable_spend_hours": 0,
+        "avoidable_cost_per_hour": 0,
+        "incremental_contribution": 0,
+        "verified_benefit": 0,
+        "verification_reference": "",
+        "recurring_cash": 180,
+        "recurring_internal_cost": 150
+      }
+    ]
+  },
+  {
+    "name": "M1 fictional forecast",
+    "manual": {
+      "production_minutes": 10,
+      "review_minutes": 6,
+      "rework_minutes": 2,
+      "acceptance": 1
+    },
+    "assisted": {
+      "production_minutes": 5,
+      "review_minutes": 7,
+      "rework_minutes": 2,
+      "acceptance": 1
+    },
+    "setup_cash": 2000,
+    "setup_internal_cost": 2400,
+    "months": [
+      {
+        "accepted_output": 1200,
+        "assisted_share": 0.5,
+        "extra_operating_hours": 10,
+        "usable_share": 0,
+        "redeployed_hours": 0,
+        "avoidable_spend_hours": 0,
+        "avoidable_cost_per_hour": 0,
+        "incremental_contribution": 0,
+        "verified_benefit": 0,
+        "verification_reference": "",
+        "recurring_cash": 900,
+        "recurring_internal_cost": 400
+      }
+    ]
+  },
+  {
+    "name": "M2 fictional forecast",
+    "manual": {
+      "production_minutes": 10,
+      "review_minutes": 6,
+      "rework_minutes": 2,
+      "acceptance": 1
+    },
+    "assisted": {
+      "production_minutes": 5,
+      "review_minutes": 12,
+      "rework_minutes": 4,
+      "acceptance": 1
+    },
+    "setup_cash": 2000,
+    "setup_internal_cost": 2400,
+    "months": [
+      {
+        "accepted_output": 1200,
+        "assisted_share": 0.5,
+        "extra_operating_hours": 10,
+        "usable_share": 0,
+        "redeployed_hours": 0,
+        "avoidable_spend_hours": 0,
+        "avoidable_cost_per_hour": 0,
+        "incremental_contribution": 0,
+        "verified_benefit": 0,
+        "verification_reference": "",
+        "recurring_cash": 900,
+        "recurring_internal_cost": 400
+      }
+    ]
+  }
+]
