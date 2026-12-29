@@ -58,6 +58,7 @@ Some guides in this section adapt independently written working material from th
 
 | What you need to work out | Read |
 | --- | --- |
+| How one organisation went from discovery to a renewal decision | [Follow the fictional Rillford Seed Library case](case-studies/rillford.md) |
 | Where to start when departments disagree about AI | [Run an organisational AI discovery](organisational-discovery/README.md) |
 | How to prioritise competing investments across departments | [Decide where to invest in AI](guides/plan-organisational-ai-investment.md) |
 | Whether to keep, buy, integrate or build software | [Choose technology and compare suppliers](guides/choose-ai-technology.md) |
