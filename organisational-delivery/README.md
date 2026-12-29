@@ -4,6 +4,8 @@ Write down what the receiving team must be able to do on the first shift without
 
 Copy the [delivery and handover plans](plans.md). See [how Bracken Quay refused the first handover](bracken-quay.md) even though the team had already started using the tool.
 
+For a release across teams, copy the [staged rollout plan](rollout.md). Follow [Harbour Fold through a failed rollout](harbour-fold.md) to see which work can continue and when to retire a feature.
+
 ## 1. Agree what can start
 
 Take the recommendation from [discovery](../organisational-discovery/README.md) and find the actual decision in the [governance record](../worksheets/ai-governance-decision-record.md). Separate authority to prepare, trial, release and operate. If only a trial is authorised, use the [pilot guide](../guides/run-a-controlled-team-ai-pilot.md). Keep live work outside that permission on its current route.
@@ -30,6 +32,14 @@ During the agreed support period, compare accepted work, errors, review time and
 
 The receiving owner can refuse handover. Keep the named interim owner, support budget and end date explicit. If safe cover or authority expires first, return to manual work. Only transfer when the receiving owner accepts the evidence, remaining work and ongoing costs. Remove temporary access, confirm escalation still works and book the [post-launch decision](../worksheets/ai-post-launch-review.md).
 
+## 5. Decide whether another group can join
+
+Take one proposed difference at a time. A new shift might share the same software but lack a reviewer when the help desk closes. Compare demand at the busiest overlap with spare review and recovery capacity. Reserve enough cover to return existing teams to manual work together. If that cannot be shown, defer the next group.
+
+Bring each group's results and unresolved incidents to the [rollout decision](rollout.md#decide-what-happens-next). Keep earlier versions available only while they remain supported and authorised. Check the effect of retirement on shared licences, records and teams that stay live.
+
 ## Basis and limits
+
+The [evidence register and challenge results](evidence.md) separate published guidance from local decisions and fictional illustrations.
 
 The Government Digital Service describes planning live staffing, reviewing measures and considering effects on offline routes in [How the live phase works](https://www.gov.uk/service-manual/agile-delivery/how-the-live-phase-works). The checkpoints and exercises here are practical suggestions for workplace AI. They have no validated pass threshold.
