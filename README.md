@@ -85,6 +85,8 @@ These are adaptations of independently written working material from the private
 
 ## Organisational knowledge and evidence
 
+[Explore the organisational AI portfolio](https://shaunmarsden.github.io/practical-ai-adoption/portfolio/) for fictional consulting cases, working documents and evidence.
+
 Follow the [knowledge map](KNOWLEDGE-MAP.md) from discovery to retirement, inspect [work samples and their limits](CAPABILITY-EVIDENCE.md) or compare [primary research findings and guidance](research/adoption-index.md).
 
 ## Official adoption research
