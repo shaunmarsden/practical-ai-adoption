@@ -58,6 +58,7 @@ Some guides in this section adapt independently written working material from th
 
 | What you need to work out | Read |
 | --- | --- |
+| Where to start when departments disagree about AI | [Run an organisational AI discovery](organisational-discovery/README.md) |
 | How to prioritise competing investments across departments | [Decide where to invest in AI](guides/plan-organisational-ai-investment.md) |
 | Whether to keep, buy, integrate or build software | [Choose technology and compare suppliers](guides/choose-ai-technology.md) |
 | Whether AI is better than a simpler process or existing tool | [Compare AI with other ways to improve work](guides/compare-ai-with-other-ways-to-improve-work.md) |
