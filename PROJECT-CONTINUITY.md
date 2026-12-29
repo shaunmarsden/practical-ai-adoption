@@ -21,7 +21,7 @@ Use the [knowledge map](KNOWLEDGE-MAP.md) to find the current decision, example 
 
 Start with discovery and the competing options. Follow one approved use through the workflow, ownership, governance, pilot, financial and handover records. Revisit the post-launch decision when conditions change. [Rillford](case-studies/rillford.md) demonstrates that chain with fictional data. The research and portfolio documents are independent of the Pages applications.
 
-For each handover record the base commit, open branches, exact artefacts, first failed check, retest and outstanding decision. Check PRs 142 and 143 before extending rollout or consulting material. Link their files from main only after verifying integration. Task numbers can overlap with historical roadmap codes. Identify work by title and path.
+For each handover record the base commit, open branches, exact artefacts, first failed check, retest and outstanding decision. For staged delivery start with the [rollout plan](organisational-delivery/rollout.md). For executive decisions compare the [fictional engagement packs](case-studies/engagements/README.md) and rerun their checks. Task numbers can overlap with historical roadmap codes. Identify work by title and path.
 
 ## What exists
 

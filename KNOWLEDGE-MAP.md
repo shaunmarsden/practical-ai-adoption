@@ -13,6 +13,21 @@ Start with the decision you have to make. Each row identifies a working document
 | Is a trial justified? | [Pilot guide](guides/run-a-controlled-team-ai-pilot.md) and [Workbench](tools/workbench/README.md) | A manual decision can end the enquiry. For a pilot use the [V2 method](tools/pilot-readiness/v2/METHODOLOGY.md) before a separate human decision. |
 | What would pay back? | [Financial model](tools/financial-measurement/README.md) | [Alderfen](case-studies/fictional-ai-workflow-finances.md) tests when cancelled cover can release cash. |
 | Can the team take over? | [Delivery playbook](organisational-delivery/README.md) and [handover](organisational-delivery/plans.md) | [Bracken Quay](organisational-delivery/bracken-quay.md) refuses a handover when only project staff can resolve a ticket. |
+| Can another team join safely? | [Staged rollout plan](organisational-delivery/rollout.md) and [shift handover](organisational-delivery/plans.md#shift-handover-sheet) | [Harbour Fold](organisational-delivery/harbour-fold.md) stops a failed release. Check the [seven challenges](organisational-delivery/evidence.md). |
 | Should use continue? | [Post-launch review and Fenmarsh](worksheets/ai-post-launch-review.md) | Separate a retirement decision from proof that every closure action is complete. |
 
-For one continuous example, read [Rillford](case-studies/rillford.md) and rerun its [input](case-studies/rillford.json). The backlog clears but renewal is declined. For first-time employee material use the [main README](README.md). For maintenance start with [continuity](PROJECT-CONTINUITY.md) and the [audit](research/programme-audit.md). Draft branches are listed separately there.
+## Compare three fictional consulting engagements
+
+Start with the [engagement packs](case-studies/engagements/README.md). Each ends with a decision for an executive. No real client work is represented.
+
+| Organisation | Decision to challenge |
+| --- | --- |
+| [Bramble Ledger](case-studies/engagements/bramble.md), surveying practice | Would faster drafting fix delays caused by missing instructions? |
+| [Kestrel Yard](case-studies/engagements/kestrel.md), equipment hire | Can released hours replace paid cover at the required times? |
+| [Mere Lantern](case-studies/engagements/mere.md), regulated insurer | Which group does the overall dispatch figure hide? |
+
+Compare the [six financial scenarios](case-studies/engagements/scenarios.json) with the [evidence and challenges](case-studies/engagements/review.md). The [reconciliation script](case-studies/engagements/check.py) checks the arithmetic and links.
+
+## Further routes
+
+For one continuous example, read [Rillford](case-studies/rillford.md) and rerun its [input](case-studies/rillford.json). The backlog clears but renewal is declined. For first-time employee material use the [main README](README.md). For maintenance start with [continuity](PROJECT-CONTINUITY.md) and the [audit](research/programme-audit.md).

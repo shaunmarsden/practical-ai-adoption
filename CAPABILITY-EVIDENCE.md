@@ -14,6 +14,8 @@ For a short review, open one work sample and its check side by side. Ask what ev
 | Design integration and recovery | [Customer service workflow](workflow-transformation/service.md) | Trace concurrent sends and uncertain outcomes against the [design review](workflow-transformation/evidence.md). | Acceptance criteria on paper. No connected system tested. |
 | Model an investment | [Financial model](tools/financial-measurement/model.py) and [cases](case-studies/fictional-ai-workflow-finances.md) | Compare [expectations](evidence/financial-measurement-2026-12-11/expectations.md), [first failure](evidence/financial-measurement-2026-12-11/first-test.txt) and [tests](tools/financial-measurement/test_model.py). Remove cancellable cover. | Arithmetic can be checked. Actual cash removal needs records. |
 | Deliver and hand over | [Bracken Quay](organisational-delivery/bracken-quay.md) | Apply the [acceptance record](organisational-delivery/plans.md) before and after the deputy can use the support queue. | Fictional rehearsal. No service transfer observed. |
+| Manage a staged rollout | [Rollout plan](organisational-delivery/rollout.md) and [Harbour Fold](organisational-delivery/harbour-fold.md) | Trace the missing receipt, version 4 restart and version 5 refusal in the [challenge record](organisational-delivery/evidence.md). | Desk review only. No real recovery or supplier controls tested. |
+| Prepare executive recommendations | [Three fictional engagements](case-studies/engagements/README.md) | Compare [Kestrel](case-studies/engagements/kestrel.md) with the [adverse scenarios](case-studies/engagements/review.md). Run the [checks](case-studies/engagements/check.py) below. | Six forecasts exercise assumptions. No client outcomes or independent judgement. |
 | Review continued value | [Rillford](case-studies/rillford.md) | Run the [input](case-studies/rillford.json) as below. Compare eight hours released with four usable and check the open closure actions. | Illustrative assumptions. No invoice verified. |
 | Evaluate guidance | [Internal update review](evaluations/netherford-internal-update-review.md) | Compare the overlapping repeat ranges in [Evidence Status](EVIDENCE-STATUS.md) with the single-run gap. Contrast the [editing test](evaluations/edit-without-rewriting-test.md) and [scoring script](scripts/edit_drift.py). | Different rubrics and narrow tasks. No independent scores. |
 | Build and challenge decision logic | [V2 model](docs/pilot-readiness/model-v2.mjs) | [Browser model tests](tools/pilot-readiness/v2/tests/model.test.mjs), [PDF checks](tools/pilot-readiness/v2/tests/check_pdfs.py) and [comparison](tools/pilot-readiness/v2/comparison.md). Inspect AD-19. | Self-report cannot authenticate evidence. |
@@ -25,6 +27,7 @@ From a clone, follow the [setup](PROJECT-CONTINUITY.md#reproducible-development)
 
 ```sh
 python3 tools/financial-measurement/model.py case-studies/rillford.json
+python3 case-studies/engagements/check.py
 python3 -m unittest discover -s tools/financial-measurement
 (cd tools/pilot-readiness && python3 -m unittest discover -s tests)
 npm test
