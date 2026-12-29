@@ -1,5 +1,7 @@
 # AI adoption research index
 
+Browse the [programme register](../PROGRAMME.md) for applications across A01 to A18. Compare [economic study versions and conflicting results](../adoption-economics/research.md), [architecture references](../architecture/evidence.md) and [dated supplier sources](../enterprise-platforms/sources.md). Separate the [local inference record](../local-model-experiments/README.md) from [synthetic replay](../evaluation-engineering/README.md). Neither establishes organisational impact.
+
 Start with the decision in the left column. Follow the primary source to check the setting and measure before quoting a finding. The last column is an application proposed here. This is a selected reading list, without a systematic search or pooled effect estimate. Dates identify publication or the edition stated. The [audit](programme-audit.md) records access problems.
 
 ## Empirical evidence

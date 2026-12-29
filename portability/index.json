@@ -145,5 +145,40 @@
     "problem": "choose sibling tools",
     "limit": "routing guidance",
     "url": "https://github.com/shaunmarsden/sibling-projects/blob/086bb6ad097aa05a122b48e5e020ff35619352fc/ROUTER.md"
+  },
+  {
+    "id": "economics",
+    "capability": "Investment economics",
+    "problem": "demand growth reviewer constraint",
+    "limit": "forecast only",
+    "url": "https://github.com/shaunmarsden/practical-ai-adoption/blob/f49c5ac0cf95e1afbcbb4dd34186ee8e56f6d3e8/adoption-economics/README.md"
+  },
+  {
+    "id": "learning",
+    "capability": "Professional learning",
+    "problem": "unaided interview practice tracker",
+    "limit": "no competence recorded",
+    "url": "https://github.com/shaunmarsden/practical-ai-adoption/blob/f49c5ac0cf95e1afbcbb4dd34186ee8e56f6d3e8/professional-learning/README.md"
+  },
+  {
+    "id": "showcase",
+    "capability": "Technical portfolio",
+    "problem": "technical work quoting release",
+    "limit": "fictional presentation",
+    "url": "https://github.com/shaunmarsden/practical-ai-adoption/blob/f49c5ac0cf95e1afbcbb4dd34186ee8e56f6d3e8/docs/portfolio/index.html"
+  },
+  {
+    "id": "inference",
+    "capability": "Local inference",
+    "problem": "SmolLM2 exact lookup placeholder",
+    "limit": "eight tasks",
+    "url": "https://github.com/shaunmarsden/practical-ai-adoption/blob/f49c5ac0cf95e1afbcbb4dd34186ee8e56f6d3e8/local-model-experiments/README.md"
+  },
+  {
+    "id": "assurance",
+    "capability": "Release assurance",
+    "problem": "degraded HOLD controls",
+    "limit": "offline replay",
+    "url": "https://github.com/shaunmarsden/practical-ai-adoption/blob/f49c5ac0cf95e1afbcbb4dd34186ee8e56f6d3e8/release-assurance/check.py"
   }
 ]

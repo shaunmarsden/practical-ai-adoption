@@ -22,7 +22,7 @@ Additional manual invocations available to maintainers outside this job use npm 
 
 [check.py](check.py) runs python3 -m unittest discover -s with architecture (15 policy examples), demonstrations (12 SQLite workflow checks) and evaluation-engineering (11 replay checks). It runs case-studies/engagements/check.py for six forecasts, four arithmetic checks and 29 local links and enterprise-platforms/check.py for 29 reference IDs, links and costs. No platform tenant, live integration or commercial result is tested.
 
-Under evaluation-engineering, evaluate.py --candidate baseline.json must return 0 and HUMAN REVIEW (12/12). The default candidate must return 1, HOLD, 5/12, latency and cost breaches and the complete stored report. An empty array must return 2 with the invalid input diagnostic. monitor.py must reproduce both stored lines. The degraded candidate stays blocked even when CI passes. All observations are simulated. Keep local model experiments separate pending merge and resource review.
+Under evaluation-engineering, evaluate.py --candidate baseline.json must return 0 and HUMAN REVIEW (12/12). The default candidate must return 1, HOLD, 5/12, latency and cost breaches and the complete stored report. An empty array must return 2 with the invalid input diagnostic. monitor.py must reproduce both stored lines. The degraded candidate stays blocked even when CI passes. All observations are simulated. The separate local model replay below uses saved outputs only.
 
 ## Reproduction and failures, 29 December 2026
 
@@ -40,3 +40,8 @@ Review [73](https://github.com/shaunmarsden/practical-ai-adoption/pull/73) at 8f
 2. Investigate unexpected passes as well as failures. Compare the first divergent observation, expected exit and actual output. Preserve the failing revision before correcting it.
 3. Confirm owners have reviewed outstanding risks, rollback route and any independent evidence required. HOLD or missing evidence blocks the affected release.
 4. After an authorised merge check the merge SHA again. Verify deployment identity and public routes separately before claiming availability.
+
+
+## Programme integration
+
+The same runner now discovers two adoption-economics tests (five hand ledgers and a double allocation challenge) and two local-model-experiments tests (parser and original recording). Expect eight exact rule answers, seven wrong model values and one wrong shape. No model weights, inference runtime or credentials are needed. Re-scoring cannot demonstrate fresh inference. The [catalogue check](../portability/check.py) also verifies 17 first-result expectations and public URL structure. See the [integration record](../PROGRAMME.md) for retrieval limitations. The workflow still runs these through python3 release-assurance/check.py.

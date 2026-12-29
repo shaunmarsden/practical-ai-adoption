@@ -25,7 +25,7 @@ jobs:
       - name: Check financial model ledgers
         run: python3 -m unittest discover -s tools/financial-measurement -v
 
-      - name: Check consulting cases and A09 to A12 including expected HOLD
+      - name: Check programme suites, offline replay, catalogue and expected HOLD
         run: python3 release-assurance/check.py
 
       - name: Set up Node for assessment tests
