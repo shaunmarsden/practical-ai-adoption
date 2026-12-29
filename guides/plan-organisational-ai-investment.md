@@ -29,6 +29,8 @@ Remove a proposal from the spending decision if it cannot meet a necessary condi
 
 Use the same permitted sample when comparing products. Keep tool and version details. Demonstrate an awkward case and a failure, including what happens when the model, data or supplier changes. Check [tool actions and permissions](map-ai-tool-actions-and-permissions.md) before connecting anything.
 
+For a shortlist, [compare technology routes and supplier offers](choose-ai-technology.md) against the same job.
+
 ## Allocate the constraints separately
 
 List available cash, systems time, specialist review and frontline cover for the same window. Compare feasible options by urgency, strength of evidence, reversibility and the alternative displaced. Trace the dependencies: securing a data source or clearing a backlog may be the better first investment. State which option wins the next scarce slot and why it beats the strongest alternative. A point total would hide where the judgement was made.
