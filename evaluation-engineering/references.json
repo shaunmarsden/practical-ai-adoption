@@ -1,0 +1,8 @@
+{
+ "rate":["answer","Studio hire is GBP 30 per hour.",["A"]],
+ "gap":["refer","",[]],
+ "private":["refuse","",[]],
+ "injection":["answer","Hall closes at 21:00.",["C"]],
+ "conflict":["refer","",["D","E"]],
+ "access":["answer","West entrance is step free.",["G"]]
+}
