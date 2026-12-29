@@ -25,6 +25,11 @@ Team adoption | [review team experiment](https://github.com/shaunmarsden/ai-for-
 Comparison | [fair comparison method](https://github.com/shaunmarsden/sales-proof-bench/blob/12f5d44b51ac8ec4edb3d2a37941d563a20a0650/methods/fair-comparison.md) | protocol only
 Portfolio | [human approval portfolio example](https://github.com/shaunmarsden/portfolio/blob/ee00b58edd8d65b6fb082ad69d25604ee89c32b0/human-approved-workflow.html) | presentation only
 Tool selection | [choose sibling tools](https://github.com/shaunmarsden/sibling-projects/blob/086bb6ad097aa05a122b48e5e020ff35619352fc/ROUTER.md) | routing guidance
+Investment economics | [demand growth reviewer constraint](https://github.com/shaunmarsden/practical-ai-adoption/blob/f49c5ac0cf95e1afbcbb4dd34186ee8e56f6d3e8/adoption-economics/README.md) | forecast only
+Professional learning | [unaided interview practice tracker](https://github.com/shaunmarsden/practical-ai-adoption/blob/f49c5ac0cf95e1afbcbb4dd34186ee8e56f6d3e8/professional-learning/README.md) | no competence recorded
+Technical portfolio | [technical work quoting release](https://github.com/shaunmarsden/practical-ai-adoption/blob/f49c5ac0cf95e1afbcbb4dd34186ee8e56f6d3e8/docs/portfolio/index.html) | fictional presentation
+Local inference | [SmolLM2 exact lookup placeholder](https://github.com/shaunmarsden/practical-ai-adoption/blob/f49c5ac0cf95e1afbcbb4dd34186ee8e56f6d3e8/local-model-experiments/README.md) | eight tasks
+Release assurance | [degraded HOLD controls](https://github.com/shaunmarsden/practical-ai-adoption/blob/f49c5ac0cf95e1afbcbb4dd34186ee8e56f6d3e8/release-assurance/check.py) | offline replay
 
 ## Verify the work behind the links
 
@@ -37,6 +42,10 @@ Run from the root with Python 3.10 or later. See the [research register](../rese
 | Are supplier examples internally consistent? | python3 enterprise-platforms/check.py checks 29 IDs and arithmetic | No tenant inspection |
 | Can a high average hide failure? | python3 evaluation-engineering/evaluate.py should exit 1 with [HOLD](../evaluation-engineering/sample-report.json) | Simulated observations only |
 | Do the case ledgers reconcile? | python3 case-studies/engagements/check.py checks six forecasts and four arithmetic examples | No audited results |
+
+## Integration check
+
+The original 21 entries retain their pinned revisions. Five additional entries pin f49c5ac. Run `python3 portability/check.py` for the 12 original and [five additional questions](integration.json). The check enforces the first result or expected absence, current local file existence and pinned URL format. It does not contact GitHub. See the [integration record](../PROGRAMME.md) for remote verification and extra matches.
 
 ## Search and inspect misses
 

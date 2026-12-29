@@ -1,5 +1,7 @@
 # Professional capability and evidence index
 
+Use the [18 capability rows](PROGRAMME.md) to locate a sample, its check and its evidence gap. Compare the [public presentation](docs/portfolio/index.html) with [local model results](local-model-experiments/README.md), [investment stresses](adoption-economics/README.md) and [release controls](release-assurance/README.md). The [practice tracker](professional-learning/tracker.csv) starts empty.
+
 Inspect [technical controls and public sibling work](portability/README.md) for design, implementation, procurement and evaluation evidence. The catalogue records where a simulation ends and what needs separate verification.
 
 Use this portfolio to inspect work products and ask how decisions were made. It documents AI-assisted work. A file cannot establish who could perform the work unaided, a client's experience, a qualification or a commercial result.

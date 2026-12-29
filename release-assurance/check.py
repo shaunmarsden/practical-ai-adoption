@@ -24,11 +24,12 @@ def require(condition, message):
 
 
 def main():
-    for folder in ("architecture", "demonstrations", "evaluation-engineering"):
+    for folder in ("architecture", "demonstrations", "evaluation-engineering",
+                   "adoption-economics", "local-model-experiments"):
         tests = run("-m", "unittest", "discover", "-s", folder)
         print(folder, tests.stderr)
         require("Ran 0 tests" not in tests.stderr, "Empty suite")
-    for folder in ("case-studies/engagements", "enterprise-platforms"):
+    for folder in ("case-studies/engagements", "enterprise-platforms", "portability"):
         print(run(folder + "/check.py").stdout)
     evaluator = EVAL / "evaluate.py"
     control = json.loads(run(evaluator, "--candidate", "baseline.json").stdout)
