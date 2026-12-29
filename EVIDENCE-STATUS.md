@@ -2,7 +2,9 @@
 
 This page separates what exists from what has been shown.
 
-The original guide set has fictional examples and scored tests. Seven newer guides provide planning tools and illustrations but **do not** have scored experiments. Across the repository, no current guide has a logged real-work use test, and no outside person has scored its guide outputs. Software checks and fictional examples do not establish workplace value.
+The original guide set has fictional examples and scored tests. Newer guides in the unscored table provide planning tools and illustrations but **do not** have scored experiments. Across the repository, no current guide has a logged real-work use test, and no outside person has scored its guide outputs. Software checks and fictional examples do not establish workplace value.
+
+See the [capability index](CAPABILITY-EVIDENCE.md) for later organisational work and the [audit](research/programme-audit.md) for unresolved methodology and source questions.
 
 ## AI Adoption Workbench
 
@@ -125,7 +127,7 @@ In October 2026 I gave five fictional characters who shared a first name differe
 
 ## What Is Missing
 
-The important gaps are external review and real-world use. The seven newer guides also have **no scored tests**, so their utility remains unestablished beyond their documented reasoning and illustrative examples.
+The important gaps are external review and real-world use. The newer guides in the unscored table also have **no scored tests**, so their utility remains unestablished beyond their documented reasoning and illustrative examples.
 
 **Nobody has used these guides on real work and logged it.** Not one row. That isn't a reason to set up a test: [issue #4](https://github.com/shaunmarsden/practical-ai-adoption/issues/4) says on purpose to wait for a real low-risk task rather than go looking for one.
 

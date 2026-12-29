@@ -8,12 +8,20 @@ This document lets a new maintainer, coding assistant or future ChatGPT conversa
 - Public website: https://shaunmarsden.github.io/practical-ai-adoption/
 - AI Adoption Workbench: https://shaunmarsden.github.io/practical-ai-adoption/workbench/
 - Pilot Readiness Assessment V2: https://shaunmarsden.github.io/practical-ai-adoption/pilot-readiness/
-- Current implementation queue: [17th November 2026 execution roadmap](EXECUTION-ROADMAP-2026-11-17.md) and [dated execution log](execution/2026-11-17/EXECUTION-LOG.md)
+- Historical execution snapshot: [17th November 2026 execution roadmap](EXECUTION-ROADMAP-2026-11-17.md) and [dated execution log](execution/2026-11-17/EXECUTION-LOG.md)
 - Contribution and IP boundaries: [AGENTS.md](AGENTS.md)
 - Product and technical limits: [tools/workbench/README.md](tools/workbench/README.md), [EVIDENCE-STATUS.md](EVIDENCE-STATUS.md)
 - Current feature work and tests: [GitHub pull requests](https://github.com/shaunmarsden/practical-ai-adoption/pulls), [GitHub Actions](https://github.com/shaunmarsden/practical-ai-adoption/actions)
 
 The first action in any new session is to **read AGENTS.md, this file and the current open PRs, then verify the latest main commit and Actions results**. This document is a handover, not a substitute for checking current GitHub state.
+
+## Organisational programme
+
+Use the [knowledge map](KNOWLEDGE-MAP.md) to find the current decision, example and worksheet. The [capability index](CAPABILITY-EVIDENCE.md) links work samples to checks and limits. The [research index](research/adoption-index.md) gives primary publication dates, methods and conflicting results. The [programme audit](research/programme-audit.md) records the baseline, draft boundaries and unresolved claims.
+
+Start with discovery and the competing options. Follow one approved use through the workflow, ownership, governance, pilot, financial and handover records. Revisit the post-launch decision when conditions change. [Rillford](case-studies/rillford.md) demonstrates that chain with fictional data. The research and portfolio documents are independent of the Pages applications.
+
+For each handover record the base commit, open branches, exact artefacts, first failed check, retest and outstanding decision. Check PRs 142 and 143 before extending rollout or consulting material. Link their files from main only after verifying integration. Task numbers can overlap with historical roadmap codes. Identify work by title and path.
 
 ## What exists
 
@@ -39,7 +47,7 @@ The repository retains adversarial fictional tests, browser checks, dated releas
 
 **C. Release confidence.** Preserve cross-browser Chrome, Firefox and Playwright WebKit checks; test save/reopen, unsaved-note warnings, export integrity, mobile/reflow/accessibility and the deployed files. Record limitations including native browser differences and the lack of physical-device or real-user testing.
 
-**D. Clean the backlog.** Review the two older draft PRs #73 and #74 about historical Pilot Readiness methodology. Determine whether their findings are already implemented or documented in V2. Close obsolete duplicates with reasons; carry forward only concrete unresolved defects. Do not rewrite or erase historical review findings.
+**D. Preserve the method record.** Consult the [historical comparison](evidence/organisational-governance-2026-12-10/historical-review.md) for #73 and #74. Check the current V2 method and open evidence gaps before proposing any change to those drafts. Do not rewrite or erase historical review findings.
 
 This ordering is a working recommendation, not a release promise. Re-check it when priorities or evidence change.
 
@@ -66,4 +74,4 @@ This public file intentionally contains **no** account credentials, private chat
 
 ## Prompt for a fresh coding assistant or new ChatGPT account
 
-> Continue development of https://github.com/shaunmarsden/practical-ai-adoption. Read AGENTS.md and PROJECT-CONTINUITY.md first, then inspect main, current open PRs, Actions, README, ROADMAP, EVIDENCE-STATUS and the Workbench documentation. Identify the shortest credible path to a useful improvement in first-run workflow and decision-record quality. Use invented data only, preserve evidence boundaries, run existing regression/browser tests, prepare a reviewable PR and do not merge or claim deployment without approval. Give a concise report of what changed, actual results, failed checks and remaining risks. Do not assume anything about private conversations or employer records.
+> Continue development of https://github.com/shaunmarsden/practical-ai-adoption. Read AGENTS.md, PROJECT-CONTINUITY.md and KNOWLEDGE-MAP.md first, then inspect main, current open PRs, Actions, README, ROADMAP, EVIDENCE-STATUS and the Workbench documentation. Check the requested work against the capability index and research audit. Reuse existing resources and identify the smallest useful improvement. Use invented data only, preserve evidence boundaries, run existing regression/browser tests, prepare a reviewable PR and do not merge or claim deployment without approval. Give a concise report of what changed, actual results, failed checks and remaining risks. Do not assume anything about private conversations or employer records.
