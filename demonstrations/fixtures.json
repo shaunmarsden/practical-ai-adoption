@@ -1,0 +1,10 @@
+{
+  "clauses": [
+    {"plan":"Elm","topic":"notice","version":1,"current":false,"access":"desk","text":"Give 7 days notice."},
+    {"plan":"Elm","topic":"notice","version":2,"current":true,"access":"desk","text":"Give 14 days notice."},
+    {"plan":"Elm","topic":"rebate","version":2,"current":true,"access":"finance","text":"Rebate is GBP 60."},
+    {"plan":"Ash","topic":"notice","version":1,"current":true,"access":"desk","text":"Give 21 days notice."}
+  ],
+  "count":{"item":"LENS","expected":12,"counted":10,"revision":1},
+  "visit":{"room":"Green","trip":"Shuttle-4"}
+}
