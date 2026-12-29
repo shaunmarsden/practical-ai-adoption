@@ -31,7 +31,8 @@ for (const engine of [chromium, firefox, webkit]) {
       const report = await new AxeBuilder({page}).analyze();
       assert.deepEqual(report.violations.map(v => [v.id, v.nodes.map(n => n.target)]), []);
       for (const i of [0, 2, 3]) {
-        await links.nth(i).click();
+        const link = i === 2 ? page.getByRole('link', { name: 'Open the AI Adoption Workbench' }) : links.nth(i);
+        await link.click();
         await page.waitForURL(new URL(routes[i], root).href);
         await page.locator('h1').first().waitFor();
         await page.goto(root.href);
