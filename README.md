@@ -83,6 +83,10 @@ These are adaptations of independently written working material from the private
 | When would an AI workflow pay back its costs? | [Model AI workflow finances](guides/model-ai-workflow-finances.md) |
 | What can a connected AI tool read, suggest, change or send? | [Map AI tool actions and permissions](guides/map-ai-tool-actions-and-permissions.md) |
 
+## Organisational knowledge and evidence
+
+Follow the [knowledge map](KNOWLEDGE-MAP.md) from discovery to retirement, inspect [work samples and their limits](CAPABILITY-EVIDENCE.md) or compare [primary research findings and guidance](research/adoption-index.md).
+
 ## Official adoption research
 
 [OpenAI, Anthropic and Google adoption resources](research/official-ai-adoption-resources.md) collects links to publicly available vendor guides, including downloadable PDFs. It distinguishes publisher recommendations from evidence and shows how to apply the ideas to an ordinary workflow. No third-party PDFs are copied here.
@@ -113,7 +117,7 @@ Rather try checking an output yourself? [Sort nine claims from made-up meeting n
 
 The original set of guides has worked fictional examples and scored tests; the newer team-pilot and organisational guides are unscored adaptations or illustrations. No current guide has a logged real-work use test, and nobody outside this project has scored the guide outputs.
 
-[Evidence Status](EVIDENCE-STATUS.md) links every example and review, including ties, failures and repeat runs. Eight of the 12 prompt-against-guide tests ran each prompt only once, and one (Juniper Vale) used fixed outputs, not live runs. The editing test is separate and was scored by a script. A single run is weak evidence, and scores from different tests aren't directly comparable.
+[Evidence Status](EVIDENCE-STATUS.md) links the original examples and reviews, including ties, failures and repeat runs. Eight of the 12 prompt-against-guide tests ran each prompt only once, and one (Juniper Vale) used fixed outputs, not live runs. The editing test is separate and was scored by a script. A single run is weak evidence, and scores from different tests aren't directly comparable.
 
 <details>
 <summary>How this differs from the big AI courses</summary>
@@ -134,7 +138,7 @@ I haven't built a comparison table for this repository, as I did for [Practical 
 
 ## What I plan to do next
 
-The [Roadmap](ROADMAP.md) records the outstanding external-review and real-use evidence. The [Evidence Status](EVIDENCE-STATUS.md) distinguishes the original scored tests from seven newer guides without scored evaluations. Before adding more, see the [repository consistency audit](research/repository-consistency-audit-2026-11-03.md).
+The [Roadmap](ROADMAP.md) records the outstanding external-review and real-use evidence. The [Evidence Status](EVIDENCE-STATUS.md) distinguishes the original scored tests from newer guides without scored evaluations. Before adding more, see the [repository consistency audit](research/repository-consistency-audit-2026-11-03.md).
 
 The [6 November quality sprint](research/quality-sprint-2026-11-06.md) records the automated baseline, fresh fictional failures, reader journeys and the case for improving existing links before adding another application.
 
