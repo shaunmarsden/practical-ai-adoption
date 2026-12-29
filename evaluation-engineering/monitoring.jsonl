@@ -1,0 +1,2 @@
+{"accepted_checks": 12, "alerts": [], "cost_units": 64, "observations": 12, "p95_ms": 370, "synthetic": true, "window": "baseline"}
+{"accepted_checks": 5, "alerts": ["latency", "cost", "inconsistent_repeats", "missing_evidence", "quality", "urgent_review"], "cost_units": 140, "observations": 12, "p95_ms": 1100, "synthetic": true, "window": "candidate"}
