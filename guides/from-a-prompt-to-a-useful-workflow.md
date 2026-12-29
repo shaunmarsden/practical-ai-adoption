@@ -155,6 +155,8 @@ The [Juniper Vale example](../examples/juniper-vale-prompt-to-workflow-example.m
 
 ## Next step
 
+The [fictional repair enquiry](../workflow-transformation/service.md) shows how a workshop and a service adviser share responsibility for a checked reply.
+
 If other people will take part, use [the controlled team-pilot guide](run-a-controlled-team-ai-pilot.md) to agree responsibilities, permissions and the comparison. To review an existing trial, [check whether AI improved the whole job](how-to-tell-whether-ai-actually-helped.md).
 
 ## Basis for this guide
